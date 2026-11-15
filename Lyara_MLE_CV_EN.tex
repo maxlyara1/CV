@@ -7,7 +7,7 @@
 \newfontfamily\cyrillicfontsf[Ligatures=TeXOff]{Arial}
 
 \usepackage{geometry}
-\geometry{a4paper, left=1.06cm, right=1.06cm, top=0.98cm, bottom=0.98cm}
+\geometry{a4paper, left=1.0cm, right=1.0cm, top=0.80cm, bottom=0.80cm}
 
 \usepackage{xcolor}
 \definecolor{accent}{RGB}{15, 44, 89}
@@ -38,32 +38,32 @@
 \renewcommand{\dq}{\symbol{34}}
 \newcommand{\sep}{\hspace{0.45em}\textbar\hspace{0.45em}}
 
-% Body font sizing (9.55pt / 11.65pt leading for airy executive readability)
-\newcommand{\bodyfont}{\fontsize{9.55pt}{11.65pt}\selectfont}
+% Body font sizing (>= 9.0pt for crisp readability)
+\newcommand{\bodyfont}{\fontsize{9.15pt}{11.05pt}\selectfont}
 
 % Muted stack subline tightly bound to its parent bullet (Gestalt proximity)
 \newcommand{\tech}[1]{%
-  \par\nopagebreak\vspace{0.95pt}%
-  {\fontsize{8.65pt}{10.25pt}\selectfont\color{muted}\textbf{Stack:} #1}%
+  \par\nopagebreak\vspace{0.75pt}%
+  {\fontsize{8.4pt}{9.85pt}\selectfont\color{muted}\textbf{Stack:} #1}%
 }
 
 % Section formatting
 \titleformat{\section}
-  {\fontsize{10.5pt}{12.4pt}\selectfont\bfseries\color{accent}}
+  {\fontsize{10.15pt}{11.9pt}\selectfont\bfseries\color{accent}}
   {}{0em}{\MakeUppercase}[\vspace{-2.4pt}{\color{rulecolor}\titlerule[0.65pt]}]
-\titlespacing*{\section}{0pt}{7.2pt}{3.6pt}
+\titlespacing*{\section}{0pt}{4.8pt}{2.3pt}
 
 % Role header helper
 \newcommand{\roleheader}[3]{%
-  \noindent{\fontsize{10.0pt}{12.0pt}\selectfont\textbf{#1}\sep\textbf{\color{accent}#2} \hfill \textbf{\color{muted}#3}}\par\vspace{2.1pt}%
+  \noindent{\fontsize{9.7pt}{11.6pt}\selectfont\textbf{#1}\sep\textbf{\color{accent}#2} \hfill \textbf{\color{muted}#3}}\par\vspace{1.5pt}%
 }
 
 % Airy structured bullet list with clear separation between blocks
 \setlist[itemize]{
   leftmargin=1.08em,
   label={\color{accent}\tiny\raisebox{0.3ex}{$\bullet$}},
-  itemsep=3.9pt,
-  topsep=1.1pt,
+  itemsep=2.3pt,
+  topsep=0.7pt,
   parsep=0pt,
   partopsep=0pt
 }
@@ -120,26 +120,29 @@ ML / AI Systems Engineer with 3 years of commercial experience in Pharma and FMC
 \end{itemize}
 
 % ==================== PROJECTS ====================
-\section{Open-Source Project}
+\section{Selected Projects \& R\&D}
 \begin{itemize}
-  \item \textbf{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG}:} Semantic video and timestamped scene search across speech transcripts, \mbox{on-screen} text, and visual frames. \mbox{Query-modality} routing and \mbox{cross-modal} score fusion increased \textbf{Hit@1 from 66\% to 90\%} (\textbf{Hit@3 = 96\%}).
+  \item \textbf{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (Open-Source):} Semantic video and timestamped scene search across speech transcripts, \mbox{on-screen} text, and visual frames. \mbox{Query-modality} routing and \mbox{cross-modal} score fusion increased \textbf{Hit@1 from 66\% to 90\%} (\textbf{Hit@3 = 96\%}).
   \tech{FastAPI, Qdrant, Whisper Turbo, EasyOCR, BLIP, \mbox{Qwen3-Embedding}}
+
+  \item \textbf{MOEX Quantitative Trading \& L2 Orderbook Replay System (Independent R\&D):} Built an async gRPC L2 orderbook/trade collector, a custom C decoder for a \mbox{4.4-year} L2 archive (31~GB, 1,166 trading days), and an uncorrelated \mbox{multi-sleeve} portfolio (overnight equities, intraday FX and index futures over a \mbox{money-market} collateral shield). Validated via Combinatorial Purged CV (\textbf{PBO < 0.35}) and placebo tests; delivered \textbf{36.6\% net CAGR} (\textbf{+20~pp} over the \mbox{risk-free} benchmark) at \textbf{-6.6\% MaxDD} and \textbf{Sharpe > 2.2} on \mbox{4.4-year} L2 execution replay net of fees, depth slippage, and taxes; currently running in live forward shadow testing.
+  \tech{Python, C, gRPC, DuckDB, Parquet, FastAPI, Combinatorial Purged CV}
 \end{itemize}
 
 % ==================== EDUCATION ====================
 \section{Education}
 \noindent\textbf{ITMO University}\sep M.Sc. in Artificial Intelligence \& Behavioral Economics \hfill \textbf{\color{muted}2026 - 2028}\par
-\noindent Portfolio Competition Winner. Research: \mbox{agent-based} and econometric modeling of media markets under regulatory constraints.\par\vspace{3.0pt}
+\noindent Portfolio Competition Winner. Research: \mbox{agent-based} and econometric modeling of media markets under regulatory constraints.\par\vspace{2.3pt}
 \noindent\textbf{RANEPA (Moscow)}\sep B.Sc. in Digital Economics, IEMIT \hfill \textbf{\color{muted}2022 - 2026}\par
 \noindent GPA: 4.37/5.0. 3rd Place, RedLab Industrial Hackathon on \mbox{Time-Series} Anomaly Detection.
 
 % ==================== SKILLS ====================
 \section{Technical Skills}
-{\fontsize{8.35pt}{10.1pt}\selectfont
-\begin{itemize}[itemsep=1.9pt, topsep=0.7pt]
+{\fontsize{8.15pt}{9.75pt}\selectfont
+\begin{itemize}[itemsep=1.5pt, topsep=0.6pt]
   \item \textbf{LLM \& AI Agents:} FastAPI, \mbox{LangGraph}, MCP, Qdrant, BM25, \mbox{Cross-Encoder}, Docling, Natasha, \mbox{Text-to-SQL}, Qwen, DeepSeek, YandexGPT
-  \item \textbf{ML \& Optimization:} Python, PyTorch, CatBoost, LightGBM, \mbox{scikit-learn}, Optuna, \mbox{python-mip} (CBC), Time Series, Calibration, YOLO, DINOv2
-  \item \textbf{Infra \& Languages:} Airflow 3, ClickHouse, PostgreSQL, Kafka (CDC), MinIO, Docker, Git, Playwright, Label Studio; English (B2), Russian (Native)
+  \item \textbf{ML \& Optimization:} Python, C, PyTorch, CatBoost, LightGBM, \mbox{scikit-learn}, Optuna, \mbox{python-mip} (CBC), Time Series, Calibration, YOLO, DINOv2
+  \item \textbf{Infra \& Languages:} Airflow 3, ClickHouse, DuckDB, PostgreSQL, Kafka (CDC), gRPC, MinIO, Docker, Git; English (B2), Russian (Native)
 \end{itemize}
 }
 

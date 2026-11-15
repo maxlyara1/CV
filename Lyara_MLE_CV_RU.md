@@ -32,10 +32,12 @@ ML / AI Systems Engineer с 3 годами коммерческого опыта
 - **Контроль полочной выкладки и обработка каталога:** Дообучил модель проверки выкладки товаров и выявления поддельных фотоотчетов полевых сотрудников (**F1 = 0.92**, **+20% к соблюдению стандартов выкладки**). Внедрил языковую модель для автоматического извлечения характеристик товаров из неструктурированных наименований.  
   *Стек: PyTorch, EfficientNet-B3, Albumentations, BERT*
 
-## Открытый проект
+## Проекты и исследования (R&D)
 
-- **[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search):** Система смыслового поиска видео и сцен с таймкодами по речи, тексту в кадре и изображению. Маршрутизация запроса и объединение оценок модальностей повысили **Hit@1 с 66% до 90%** (**Hit@3 = 96%**).  
+- **[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) (открытый код):** Система смыслового поиска видео и сцен с таймкодами по речи, тексту в кадре и изображению. Маршрутизация запроса и объединение оценок модальностей повысили **Hit@1 с 66% до 90%** (**Hit@3 = 96%**).  
   *Стек: FastAPI, Qdrant, Whisper Turbo, EasyOCR, BLIP, Qwen3-Embedding*
+- **Количественная торговая система и L2-симулятор MOEX (собственный R&D-проект):** Асинхронный сбор стаканов L2 и сделок по gRPC, C-декодер 4.4-летнего архива биржевых стаканов (31 ГБ, 1 166 торговых дней) и портфель некоррелированных стратегий (овернайт акций, импульс фьючерсов валюты и индекса поверх залога денежного рынка LQDT). Отбор через Combinatorial Purged CV (**PBO < 0.35**) и плацебо-тесты; на 4.4-летнем прогоне по реальным стаканам с учетом комиссий, проскальзывания и НДФЛ стек показал **36.6% годовых чистыми** (**+20 п.п.** к LQDT) при **MaxDD -6.6%** и **Sharpe > 2.2**, сейчас проходит forward-тестирование в реальном времени.  
+  *Стек: Python, C, gRPC, DuckDB, Parquet, FastAPI, Combinatorial Purged CV*
 
 ## Образование
 
@@ -47,5 +49,5 @@ ML / AI Systems Engineer с 3 годами коммерческого опыта
 ## Навыки
 
 - **LLM и AI-агенты:** FastAPI, LangGraph, MCP, Qdrant, BM25, Cross-Encoder, Docling, Natasha, Text-to-SQL, Qwen, DeepSeek, YandexGPT
-- **ML и оптимизация:** Python, PyTorch, CatBoost, LightGBM, scikit-learn, Optuna, python-mip (CBC), Time Series, Calibration, YOLO, DINOv2
-- **Инфраструктура и языки:** Airflow 3, ClickHouse, PostgreSQL, Kafka (CDC), MinIO, Docker, Git, Playwright, Label Studio; Русский (родной), Английский (B2)
+- **ML и оптимизация:** Python, C, PyTorch, CatBoost, LightGBM, scikit-learn, Optuna, python-mip (CBC), Time Series, Calibration, YOLO, DINOv2
+- **Инфраструктура и языки:** Airflow 3, ClickHouse, DuckDB, PostgreSQL, Kafka (CDC), gRPC, Docker, Git; Русский (родной), Английский (B2)

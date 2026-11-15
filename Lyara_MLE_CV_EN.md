@@ -32,10 +32,12 @@ ML / AI Systems Engineer with 3 years of commercial experience in Pharma and FMC
 - **Shelf Compliance Vision & Catalog Structuring:** Fine-tuned a shelf-display compliance and spoofed photo-report detector on field store audits (**F1 = 0.92**, **+20% display compliance**). Deployed a neural language model extracting structured product attributes from raw catalog titles.  
   *Stack: PyTorch, EfficientNet-B3, Albumentations, BERT*
 
-## Open-Source Project
+## Selected Projects & R&D
 
-- **[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search):** Semantic video and timestamped scene search across speech transcripts, on-screen text, and visual frames. Query-modality routing and cross-modal score fusion increased **Hit@1 from 66% to 90%** (**Hit@3 = 96%**).  
+- **[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) (Open-Source):** Semantic video and timestamped scene search across speech transcripts, on-screen text, and visual frames. Query-modality routing and cross-modal score fusion increased **Hit@1 from 66% to 90%** (**Hit@3 = 96%**).  
   *Stack: FastAPI, Qdrant, Whisper Turbo, EasyOCR, BLIP, Qwen3-Embedding*
+- **MOEX Quantitative Trading & L2 Orderbook Replay System (Independent R&D):** Built an async gRPC L2 orderbook/trade collector, a custom C decoder for a 4.4-year L2 archive (31 GB, 1,166 trading days), and an uncorrelated multi-sleeve portfolio (overnight equities, intraday FX and index futures over a money-market collateral shield). Validated via Combinatorial Purged CV (**PBO < 0.35**) and placebo tests; delivered **36.6% net CAGR** (**+20 pp** over the risk-free benchmark) at **-6.6% MaxDD** and **Sharpe > 2.2** on 4.4-year L2 execution replay net of fees, depth slippage, and taxes; currently running in live forward shadow testing.  
+  *Stack: Python, C, gRPC, DuckDB, Parquet, FastAPI, Combinatorial Purged CV*
 
 ## Education
 
@@ -47,5 +49,5 @@ ML / AI Systems Engineer with 3 years of commercial experience in Pharma and FMC
 ## Technical Skills
 
 - **LLM & AI Agents:** FastAPI, LangGraph, MCP, Qdrant, BM25, Cross-Encoder, Docling, Natasha, Text-to-SQL, Qwen, DeepSeek, YandexGPT
-- **ML & Optimization:** Python, PyTorch, CatBoost, LightGBM, scikit-learn, Optuna, python-mip (CBC), Time Series, Calibration, YOLO, DINOv2
-- **Infra & Languages:** Airflow 3, ClickHouse, PostgreSQL, Kafka (CDC), MinIO, Docker, Git, Playwright, Label Studio; English (B2), Russian (Native)
+- **ML & Optimization:** Python, C, PyTorch, CatBoost, LightGBM, scikit-learn, Optuna, python-mip (CBC), Time Series, Calibration, YOLO, DINOv2
+- **Infra & Languages:** Airflow 3, ClickHouse, DuckDB, PostgreSQL, Kafka (CDC), gRPC, MinIO, Docker, Git; English (B2), Russian (Native)
