@@ -7,7 +7,7 @@
 \newfontfamily\cyrillicfontsf[Ligatures=TeXOff]{Arial}
 
 \usepackage{geometry}
-\geometry{a4paper, left=1.0cm, right=1.0cm, top=0.80cm, bottom=0.80cm}
+\geometry{a4paper, left=1.0cm, right=1.0cm, top=0.82cm, bottom=0.82cm}
 
 \usepackage{xcolor}
 \definecolor{accent}{RGB}{15, 44, 89}
@@ -38,20 +38,20 @@
 \renewcommand{\dq}{\symbol{34}}
 \newcommand{\sep}{\hspace{0.45em}\textbar\hspace{0.45em}}
 
-% Body font sizing (>= 9.0pt for crisp readability)
-\newcommand{\bodyfont}{\fontsize{9.15pt}{11.05pt}\selectfont}
+% Body font sizing (>= 9.1pt for crisp readability)
+\newcommand{\bodyfont}{\fontsize{9.15pt}{11.1pt}\selectfont}
 
 % Muted stack subline tightly bound to its parent bullet (Gestalt proximity)
 \newcommand{\tech}[1]{%
-  \par\nopagebreak\vspace{0.75pt}%
-  {\fontsize{8.4pt}{9.85pt}\selectfont\color{muted}\textbf{Stack:} #1}%
+  \par\nopagebreak\vspace{0.8pt}%
+  {\fontsize{8.35pt}{9.8pt}\selectfont\color{muted}\textbf{Stack:} #1}%
 }
 
 % Section formatting
 \titleformat{\section}
-  {\fontsize{10.15pt}{11.9pt}\selectfont\bfseries\color{accent}}
+  {\fontsize{10.15pt}{11.8pt}\selectfont\bfseries\color{accent}}
   {}{0em}{\MakeUppercase}[\vspace{-2.4pt}{\color{rulecolor}\titlerule[0.65pt]}]
-\titlespacing*{\section}{0pt}{4.8pt}{2.3pt}
+\titlespacing*{\section}{0pt}{5.2pt}{2.4pt}
 
 % Role header helper
 \newcommand{\roleheader}[3]{%
@@ -62,8 +62,8 @@
 \setlist[itemize]{
   leftmargin=1.08em,
   label={\color{accent}\tiny\raisebox{0.3ex}{$\bullet$}},
-  itemsep=2.3pt,
-  topsep=0.7pt,
+  itemsep=2.6pt,
+  topsep=0.75pt,
   parsep=0pt,
   partopsep=0pt
 }
@@ -79,7 +79,7 @@
     Moscow\sep\href{https://t.me/maxlyara1}{Telegram: @maxlyara1}\sep\href{mailto:maks.lyara@gmail.com}{maks.lyara@gmail.com}\sep\href{tel:+79119600866}{+7 (911) 960-08-66}\sep\href{https://github.com/maxlyara1}{github.com/maxlyara1}
   }
 \end{center}
-\vspace{-2.5pt}
+\vspace{-2.2pt}
 
 % ==================== SUMMARY ====================
 \section{Summary}
@@ -90,32 +90,32 @@ ML / AI Systems Engineer with 3 years of commercial experience in Pharma and FMC
 
 \roleheader{ML / AI Systems Engineer}{JSC Akrikhin}{March 2025 - Present}
 \begin{itemize}
-  \item \textbf{Enterprise AI Agents \& Platform Core Modules (152-FZ):} Launched \textbf{10+ domain AI agents} within the unified corporate web interface (\mbox{role-scoped} PPTX/PDF sales presentation builder, \mbox{field-force} copilot, operational agents). Built shared reliability and compliance modules for the platform: seamless failover across cloud LLM providers, \mbox{real-time} PII redaction for 152-FZ compliance, and automated \mbox{LLM-as-a-Judge} quality evaluation.
-  \tech{FastAPI, \mbox{LangGraph}, MCP, PostgreSQL, Natasha, Cloud LLM APIs (Qwen, DeepSeek, YandexGPT)}
+  \item \textbf{Enterprise AI Agents \& Platform Core (152-FZ):} Launched \textbf{13 domain AI agents} in the unified corporate web UI (PPTX/PDF sales presentation generation and editing with visual verification, \mbox{field-force} copilot, operational workflows). Built shared platform modules: seamless cloud LLM provider failover, \mbox{real-time} PII redaction for 152-FZ compliance, prompt prefix caching, \mbox{per-domain} \mbox{read-only} DB access isolation, automated \mbox{LLM-as-a-Judge} quality evaluation, and analytical telemetry via Kafka CDC into ClickHouse.
+  \tech{FastAPI, \mbox{LangGraph}, MCP, PostgreSQL, ClickHouse, Kafka (CDC), LLM APIs (Qwen, DeepSeek, YandexGPT)}
 
-  \item \textbf{Manufacturing \& Quality AI Agents (RAG, Text-to-SQL):} On top of the shared agent platform, launched \textbf{4 agents} across \textbf{2,250 manufacturing SOPs} (208k chunks) and quality incident records with validated SQL generation. Achieved \textbf{98.5\%} QA accuracy on the \mbox{quality-assurance} benchmark with \textbf{0.12s} filtered hybrid search latency.
+  \item \textbf{Manufacturing \& Quality AI Agents (RAG, Text-to-SQL):} Launched \textbf{4 agents} across \textbf{\textasciitilde{}2,600 manufacturing SOP versions} (225k chunks), \textbf{625 internal policies} with scan detection \& OCR, and quality incident records with validated SQL generation. Achieved \textbf{98.5\%} QA accuracy on the quality benchmark with \textbf{0.12s} filtered hybrid search latency.
   \tech{Docling, Qdrant, \mbox{Qwen3-Embedding}, BM25, \mbox{Cross-Encoder}, sqlglot}
 
-  \item \textbf{Retail Pharmacy Price Monitoring \& Analytics:} Built daily price collection from scratch across \textbf{89 cities} via pharmacy aggregators and chain websites (\textbf{covering 58 pharmacy chains}), normalizing dosage and pack catalogs. To prevent frequent site layout changes from causing multi-day gaps in price time series or constant manual parser fixes, paired standard HTML parsing with automatic fallback to a low-cost LLM when selectors break (\textbf{97.8\% completeness} at \textbf{3x lower token cost} than pure LLM scraping), feeding \textbf{3 analytics AI agents}.
-  \tech{Python, Playwright, Firecrawl, ClickHouse}
+  \item \textbf{Retail Pharmacy Price Monitoring \& Analytics:} Built daily price collection from scratch across \textbf{75 cities} (\textbf{58 pharmacy chains}) via direct API and HTML parsers with automatic fallback to a \mbox{low-cost} LLM on layout breaks (\textbf{97.8\% completeness} at \textbf{3x lower token cost} vs.\ pure LLM extraction). Normalized dosage and pack catalogs, feeding data marts to \textbf{3 analytics AI agents}.
+  \tech{Python, Playwright, ClickHouse}
 
-  \item \textbf{Safety Stock Optimization (S\&OP):} Developed a \mbox{safety-stock} system across \textbf{195 SKUs} combining integer optimization and gradient boosting with probability calibration. In a \mbox{12-month} backtest, cut \textbf{\mbox{out-of-stock} (stockout) incidents by 24.2\%} while \textbf{freeing up 14.8\% of warehouse inventory} (achieving a \textbf{13\% reduction in planned safety stock} during the S\&OP pilot without \mbox{service-level} loss).
-  \tech{\mbox{python-mip} (CBC), CatBoost, Optuna, ClickHouse, DataLens}
+  \item \textbf{Safety Stock Optimization:} Built a \mbox{safety-stock} system across \textbf{195 SKUs} via integer programming and calibrated gradient boosting (\textbf{10 monthly cycles} with SHAP + Waterfall factor attribution; featured in \href{https://globalcio.ru/projectoftheyear/list/62050/}{Global CIO \dq{}Project of the Year 2026\dq{}}). On a \mbox{12-month} backtest (2,081 decisions), cut \textbf{stockout incidents by 24\%} (5.9\% vs.\ 7.7\%) at \textbf{-15\% inventory value}.
+  \tech{\mbox{python-mip} (CBC), CatBoost, Optuna, SHAP, ClickHouse, DataLens}
 
-  \item \textbf{Data \& ML Pipeline Architecture (Airflow 3):} Refactored the orchestration repository and adapted scheduled data and ML pipelines to Airflow 3, introducing unified project configuration, failure alerting, and structured analytical \mbox{data-mart} builds.
+  \item \textbf{Data \& ML Pipeline Architecture (Airflow 3):} Refactored the orchestration repository and migrated scheduled data and ML pipelines to Airflow 3 with unified project configuration, failure alerting, and structured analytical \mbox{data-mart} builds.
   \tech{Airflow 3, ClickHouse, PostgreSQL, Kafka (Debezium CDC), Docker}
 
-  \item \textbf{Computer Vision for Pharmacy Shelf Audit:} Built the \mbox{pre-labeling} and annotation \mbox{quality-control} workflow in Label Studio, \mbox{fine-tuned} and benchmarked package detectors (\textbf{YOLOv12} vs.\ production \textbf{YOLOv8}), and \mbox{co-designed} the \mbox{two-stage} \mbox{shelf-recognition} pipeline with \mbox{metric-learning} SKU classification (\textbf{DINOv2}).
+  \item \textbf{Computer Vision for Pharmacy Shelf Audit:} Built Label Studio \mbox{pre-labeling} and QA workflows, \mbox{fine-tuned} and benchmarked package detectors (\textbf{YOLOv12} vs.\ \textbf{YOLOv8}), and designed \mbox{two-stage} shelf recognition with \mbox{metric-learning} SKU classification (\textbf{DINOv2}).
   \tech{PyTorch, YOLOv8, YOLOv12, DINOv2, Label Studio, MinIO (S3)}
 \end{itemize}
 
-\vspace{3.8pt}
+\vspace{3.4pt}
 \roleheader{ML Engineer}{Mars L.L.C.}{December 2023 - December 2024}
 \begin{itemize}
-  \item \textbf{Sales Target Setting \& B2B Outlet Retention:} Built an internal web service automating \mbox{time-series} forecasting and target setting across \textbf{6 commercial KPIs} for field sales teams to replace manual Excel planning. Deployed a geospatial and transactional B2B outlet churn model, \textbf{reducing active outlet churn by 7\%}.
+  \item \textbf{Sales Target Setting \& B2B Outlet Retention:} Built an internal web service automating forecasting and target setting across \textbf{6 commercial KPIs} for field teams (replacing manual Excel planning). Deployed a geospatial and transactional B2B outlet churn model, \textbf{reducing active outlet churn by 7\%}.
   \tech{Python, CatBoost, SHAP, Streamlit}
 
-  \item \textbf{Shelf Compliance Vision \& Catalog Structuring:} Fine-tuned a \mbox{shelf-display} compliance and spoofed \mbox{photo-report} detector on field store audits (\textbf{F1 = 0.92}, \textbf{+20\% display compliance}). Deployed a neural language model extracting structured product attributes from raw catalog titles.
+  \item \textbf{Shelf Compliance Vision \& Catalog Structuring:} Fine-tuned a \mbox{shelf-display} compliance and spoofed \mbox{photo-report} detector for field audits (\textbf{F1 = 0.92}, \textbf{+20\% display compliance}). Deployed a BERT model extracting structured attributes from raw catalog titles.
   \tech{PyTorch, \mbox{EfficientNet-B3}, Albumentations, BERT}
 \end{itemize}
 
@@ -125,8 +125,11 @@ ML / AI Systems Engineer with 3 years of commercial experience in Pharma and FMC
   \item \textbf{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (Open-Source):} Semantic video and timestamped scene search across speech transcripts, \mbox{on-screen} text, and visual frames. \mbox{Query-modality} routing and \mbox{cross-modal} score fusion increased \textbf{Hit@1 from 66\% to 90\%} (\textbf{Hit@3 = 96\%}).
   \tech{FastAPI, Qdrant, Whisper Turbo, EasyOCR, BLIP, \mbox{Qwen3-Embedding}}
 
-  \item \textbf{MOEX Quantitative Trading \& L2 Orderbook Replay System (Independent R\&D):} Built an async gRPC L2 orderbook/trade collector, a custom C decoder for a \mbox{4.4-year} L2 archive (31~GB, 1,166 trading days), and an uncorrelated \mbox{multi-sleeve} portfolio (overnight equities, intraday FX and index futures over a \mbox{money-market} collateral shield). Validated via Combinatorial Purged CV (\textbf{PBO < 0.35}) and placebo tests; delivered \textbf{36.6\% net CAGR} (\textbf{+20~pp} over the \mbox{risk-free} benchmark) at \textbf{-6.6\% MaxDD} and \textbf{Sharpe > 2.2} on \mbox{4.4-year} L2 execution replay net of fees, depth slippage, and taxes; currently running in live forward shadow testing.
+  \item \textbf{MOEX Quantitative Trading \& L2 Orderbook Replay (Independent R\&D):} Async gRPC L2 collector, custom C decoder for a \mbox{4.4-year} archive (31~GB, 1,166 days), and an uncorrelated \mbox{multi-sleeve} portfolio (overnight equities, intraday FX/index futures over \mbox{money-market} collateral). Validated via Combinatorial Purged CV (\textbf{PBO < 0.35}) and placebo tests; \textbf{36.6\% net CAGR} (\textbf{+20~pp} over \mbox{risk-free}), \textbf{-6.6\% MaxDD}, \textbf{Sharpe > 2.2} net of fees, slippage, and taxes; live forward shadow testing.
   \tech{Python, C, gRPC, DuckDB, Parquet, FastAPI, Combinatorial Purged CV}
+
+  \item \textbf{Local LLM Inference \& Speculative Decoding (Apple Silicon / MLX):} Built \mbox{3-phase} offline self-distillation (\mbox{Top-64} KL) of a 60M MTP \mbox{draft-head} backbone with 512 frozen MoE experts, mixed \mbox{4-bit/8-bit} quantization, and holdout Decision Gate overfitting control (\textbf{+21\% \mbox{end-to-end} tok/s} at \textasciitilde{}60k context, \textbf{D\textsubscript{1} acceptance: 60.5\% -> 73.6\%}); optimized hybrid GDN \mbox{prefix-cache} and SSD offload for \mbox{N-gram} embeddings (\textbf{-31~GB memory}).
+  \tech{Python, MLX, PyTorch, Speculative Decoding (MTP), Quantization (4-bit/8-bit)}
 \end{itemize}
 
 % ==================== EDUCATION ====================
@@ -138,10 +141,10 @@ ML / AI Systems Engineer with 3 years of commercial experience in Pharma and FMC
 
 % ==================== SKILLS ====================
 \section{Technical Skills}
-{\fontsize{8.15pt}{9.75pt}\selectfont
-\begin{itemize}[itemsep=1.5pt, topsep=0.6pt]
-  \item \textbf{LLM \& AI Agents:} FastAPI, \mbox{LangGraph}, MCP, Qdrant, BM25, \mbox{Cross-Encoder}, Docling, Natasha, \mbox{Text-to-SQL}, Qwen, DeepSeek, YandexGPT
-  \item \textbf{ML \& Optimization:} Python, C, PyTorch, CatBoost, LightGBM, \mbox{scikit-learn}, Optuna, \mbox{python-mip} (CBC), Time Series, Calibration, YOLO, DINOv2
+{\fontsize{7.8pt}{9.3pt}\selectfont
+\begin{itemize}[itemsep=1.4pt, topsep=0.55pt]
+  \item \textbf{LLM \& AI Agents:} FastAPI, \mbox{LangGraph}, MCP, Qdrant, BM25, \mbox{Cross-Encoder}, Docling, EasyOCR, \mbox{Text-to-SQL}, MLX, Qwen, DeepSeek, YandexGPT
+  \item \textbf{ML \& Optimization:} Python, C, PyTorch, CatBoost, LightGBM, \mbox{scikit-learn}, Optuna, SHAP, \mbox{python-mip} (CBC), Time Series, Calibration, YOLO, DINOv2
   \item \textbf{Infra \& Languages:} Airflow 3, ClickHouse, DuckDB, PostgreSQL, Kafka (CDC), gRPC, MinIO, Docker, Git; English (B2), Russian (Native)
 \end{itemize}
 }
