@@ -46,7 +46,7 @@
 \section{Selected Projects \& R\&D}
 \begin{itemize}
   \item \leadin{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (Open-Source):} Timestamped semantic video search engine (FastAPI, Qdrant) across speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP). Query-modality routing and late score fusion lifted \textbf{Hit@1 from 66\% to 90\%} vs. ASR baseline (Hit@3 = 96\%).
-  \item \leadin{Local LLM Speculative Decoding (MLX):} Built 3-phase self-distillation (Top-64 KL) of a 60M MTP draft head (512 frozen MoE experts, 4/8-bit quantization, holdout validation gate: \textbf{+21\% end-to-end tok/s} at \textasciitilde{}60k context, D1 acceptance 60.5\% -> 73.6\%). Patched hybrid linear-attention (GDN) prefix-cache and SSD offload (-31~GB RAM).
+  \item \leadin{MoE Model Assembly \& MLX Inference (Qwen4 / Apple Silicon):} Built a zero-double-quantization Qwen4-35B-A3B assembly (45.4~GB, <=6~GB peak RAM: 342 BF16 tensors, 160-module fp32 LoRA, on-policy MTP K=3 graft, GPU logit mask): \textbf{100\% greedy parity}, \textbf{+19\% tok/s} at 35k (up to 145~tok/s), 0/802 silent aborts. Also ran 3-phase Top-64 KL distillation of a 60M MTP head (512-expert MoE): \textbf{+21\% tok/s} at 60k and -31~GB RAM (SSD offload).
 \end{itemize}
 
 % ==================== EDUCATION ====================
@@ -60,7 +60,7 @@ Merit Portfolio Winner. Research: \dq{}Agent-Based Modeling of Media Production 
 \section{Technical Skills}
 {\skillsfont\fontsize{9.5pt}{12.1pt}\selectfont
 \begin{itemize}[itemsep=4.0pt, topsep=1.0pt]
-  \item \textbf{LLM \& AI Agents:} Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), PII, Docling, MLX, Qwen, DeepSeek
+  \item \textbf{LLM \& AI Agents:} Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, MLX, Qwen, DeepSeek
   \item \textbf{Machine Learning \& Optimization:} Python, Machine Learning, Deep Learning, Natural Language Processing (NLP), PyTorch, CatBoost, LightGBM, scikit-learn, pandas, NumPy, Forecasting, Time Series, Optimization (python-mip/CBC), Calibration, Optuna, SHAP, Computer Vision (YOLO, DINOv2)
   \item \textbf{Data, MLOps \& Languages:} SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git\sep English (B2), Russian (Native)
 \end{itemize}

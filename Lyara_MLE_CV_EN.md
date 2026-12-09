@@ -21,7 +21,7 @@ Moscow (Open to Relocation) | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com
 ## Selected Projects & R&D
 
 - *[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) (Open-Source):* Timestamped semantic video search engine (FastAPI, Qdrant) across speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP). Query-modality routing and late score fusion lifted **Hit@1 from 66% to 90%** vs. ASR baseline (Hit@3 = 96%).
-- *Local LLM Speculative Decoding (MLX):* Built 3-phase self-distillation (Top-64 KL) of a 60M MTP draft head (512 frozen MoE experts, 4/8-bit quantization, holdout validation gate: **+21% end-to-end tok/s** at ~60k context, D1 acceptance 60.5% -> 73.6%). Patched hybrid linear-attention (GDN) prefix-cache and SSD offload (-31 GB RAM).
+- *MoE Model Assembly & MLX Inference (Qwen4 / Apple Silicon):* Built a zero-double-quantization Qwen4-35B-A3B assembly (45.4 GB, <=6 GB peak RAM: 342 BF16 tensors, 160-module fp32 LoRA, on-policy MTP K=3 graft, GPU logit mask): **100% greedy parity**, **+19% tok/s** at 35k (up to 145 tok/s), 0/802 silent aborts. Also ran 3-phase Top-64 KL distillation of a 60M MTP head (512-expert MoE): **+21% tok/s** at 60k and -31 GB RAM (SSD offload).
 
 ## Education
 
@@ -32,6 +32,6 @@ Moscow (Open to Relocation) | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com
 
 ## Technical Skills
 
-- **LLM & AI Agents:** Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), PII, Docling, MLX, Qwen, DeepSeek
+- **LLM & AI Agents:** Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, MLX, Qwen, DeepSeek
 - **Machine Learning & Optimization:** Python, Machine Learning, Deep Learning, Natural Language Processing (NLP), PyTorch, CatBoost, LightGBM, scikit-learn, pandas, NumPy, Forecasting, Time Series, Optimization (python-mip/CBC), Calibration, Optuna, SHAP, Computer Vision (YOLO, DINOv2)
 - **Data, MLOps & Languages:** SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git | English (B2), Russian (Native)

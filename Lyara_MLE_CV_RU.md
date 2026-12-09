@@ -21,7 +21,7 @@ ML / AI Systems Engineer | 3 года опыта в продакшене: мул
 ## Проекты и исследования (R&D)
 
 - *[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) (открытый код):* Движок смыслового поиска видеосцен с таймкодами (FastAPI, Qdrant) по речи (Whisper Turbo), тексту в кадре (EasyOCR) и описаниям кадров (BLIP). Маршрутизация модальностей и late fusion повысили **Hit@1 с 66% до 90%** к ASR-бейзлайну (Hit@3 = 96%).
-- *Локальный LLM-инференс (Apple Silicon / MLX):* Реализовал 3-фазную self-distillation (Top-64 KL) 60M MTP-головы (512 замороженных MoE-экспертов, 4/8-bit квантование, holdout-валидация: **+21% end-to-end tok/s** на контексте ~60k, D1 acceptance 60.5% -> 73.6%). Оптимизировал гибридный linear-attention (GDN) prefix-cache и SSD-оффлоад (-31 ГБ ОЗУ).
+- *Сборка MoE-моделей и MLX-инференс (Qwen4 / Apple Silicon):* Собрал гибридную Qwen4-35B-A3B без двойного квантования (45.4 ГБ, до 6 ГБ пик ОЗУ: 342 BF16-тензора, fp32 LoRA на 160 модулей, on-policy MTP K=3, GPU-маска логитов): **100% greedy-совпадение**, **+19% tok/s** на 35k (до 145 tok/s), 0/802 обрывов. Отдельно провел 3-фазную Top-64 KL дистилляцию 60M MTP-головы (512 MoE): **+21% tok/s** на 60k и -31 ГБ ОЗУ (SSD-оффлоад).
 
 ## Образование
 
@@ -32,6 +32,6 @@ ML / AI Systems Engineer | 3 года опыта в продакшене: мул
 
 ## Навыки
 
-- **LLM и AI-агенты:** Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL (sqlglot), Evaluation (LLM-as-a-Judge), PII, Docling, EasyOCR, MLX, Qwen, DeepSeek, YandexGPT
+- **LLM и AI-агенты:** Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL (sqlglot), Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, EasyOCR, MLX, Qwen, DeepSeek, YandexGPT
 - **Machine Learning и оптимизация:** Python, Machine Learning, Deep Learning, Natural Language Processing (NLP), PyTorch, CatBoost, LightGBM, scikit-learn, pandas, NumPy, Forecasting, Time Series, Optimization (python-mip / CBC), Optuna, SHAP, Computer Vision (YOLO, DINOv2)
 - **Инфраструктура, MLOps и языки:** SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git | Русский (родной), Английский (B2)
