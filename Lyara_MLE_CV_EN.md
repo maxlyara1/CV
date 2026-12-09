@@ -21,7 +21,7 @@ Moscow (Open to Relocation) | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com
 ## Selected Projects & R&D
 
 - *[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) (Open-Source):* Timestamped semantic video search engine (FastAPI, Qdrant) across speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP). Query-modality routing and late score fusion lifted **Hit@1 from 66% to 90%** vs. ASR baseline (Hit@3 = 96%).
-- *MoE Model Assembly & MLX Inference (Qwen4 / Apple Silicon):* Built a zero-double-quantization Qwen4-35B-A3B assembly (45.4 GB, <=6 GB peak RAM: 342 BF16 tensors, 160-module fp32 LoRA, on-policy MTP K=3 graft, GPU logit mask): **100% greedy parity**, **+19% tok/s** at 35k (up to 145 tok/s), 0/802 silent aborts. Also ran 3-phase Top-64 KL distillation of a 60M MTP head (512-expert MoE): **+21% tok/s** at 60k and -31 GB RAM (SSD offload).
+- *Custom MoE Assembly & MLX Inference (Qwen4-35B-A3B):* Assembled a custom MoE model from BF16 layers, LoRA, and an on-policy MTP draft head in a single quantization pass (zero double quantization) and customized the MLX runtime for long agentic sessions. In controlled A/B vs. stock, boosted decode speed by **+19% at 35k context** (up to **145 tok/s**) with exact greedy parity and eliminated CJK token leaks and tool-call aborts.
 
 ## Education
 
