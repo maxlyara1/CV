@@ -1,16 +1,16 @@
 \def\cvauthor{Maksim Lyara}
 \def\cvtitle{Maksim Lyara - ML / AI Systems Engineer CV}
 \def\cvbodysize{9.8pt}
-\def\cvbodylead{12.5pt}
+\def\cvbodylead{12.3pt}
 \input{cv_common.tex}
 
 % Balanced executive 1-page vertical rhythm (keeps 1.2cm margins & 9.8pt body)
-\titlespacing*{\section}{0pt}{10.0pt}{3.6pt}
+\titlespacing*{\section}{0pt}{9.2pt}{3.4pt}
 \setlist[itemize]{
   leftmargin=1.15em,
   label={\color{accent}\textbullet},
-  itemsep=4.0pt,
-  topsep=1.0pt,
+  itemsep=3.6pt,
+  topsep=0.9pt,
   parsep=0pt,
   partopsep=0pt
 }
@@ -29,25 +29,25 @@
 
 \roleheader{ML / AI Systems Engineer (Full-time)}{JSC Akrikhin}{Mar 2025 - Present}
 \begin{itemize}
-  \item \leadin{Multimodal Decks \& CRM Assistant:} Shipped \textbf{13 domain AI agents} (FastAPI, LangGraph, MCP): an agent that builds and directly edits PPTX/PDF/HTML decks on live ClickHouse sales data with VLM slide self-audit (used unedited at company-wide webinars and training) and an in-CRM assistant for field teams over 366 drug instructions (\textbf{0.92 recall@8}) and visit analytics.
+  \item \leadin{Enterprise AI Agents:} Shipped \textbf{13 domain AI agents} across sales, manufacturing, and analytics (FastAPI, LangGraph, MCP). Key builds: an agent that builds and directly edits PPTX/PDF/HTML decks on live ClickHouse sales data with VLM slide self-audit (used unedited at company-wide webinars and training) and an in-CRM assistant for field teams over 366 drug instructions (\textbf{0.92~recall@8}) and visit analytics.
   \item \leadin{Manufacturing \& Quality AI Suite (4 Agents):} Built hybrid search (Qdrant, BM25, Cross-Encoder) and AST Text-to-SQL (sqlglot) across \textasciitilde{}2,600 SOP versions (225k chunks), 625 scanned policies (Docling, EasyOCR), and quality marts: \textbf{98.5\% accuracy}, search latency cut from 40-60s to \textbf{0.12s}.
   \item \leadin{AI Platform Impact \& Benchmarks:} Built real-time employee time-savings and adoption telemetry (Kafka CDC, ClickHouse, weekly LLM executive insights, \textbf{LLM-as-a-Judge} QA) and benchmarked \textbf{5 enterprise LLMs} on the SOP corpus and \textbf{9 ASR models}.
   \item \leadin{Safety Stock Optimization:} Automated monthly norm calculation across 195 SKUs in Airflow (10 cycles: python-mip/CBC, calibrated CatBoost, SHAP explainability), defended to the CFO for regular 2027 supply planning: \textbf{-24\% stockout incidents} (5.9\% vs. 7.7\%) at \textbf{-15\% inventory value} across 2,081 decisions (\href{https://globalcio.ru/projectoftheyear/list/62050/}{Global~CIO~Project~of~the~Year~2026}).
-  \item \leadin{Retail Price Intelligence:} Built daily price tracking from scratch across 75 cities and 58 pharmacy chains (direct APIs, Playwright, 200+ normalized dosages, \textbf{97.8\% completeness}), automated 20-source daily digests, and ClickHouse marts for 3 AI agents.
+  \item \leadin{Retail Price Intelligence:} Built daily price tracking from scratch across 75 cities and 58 pharmacy chains (200+ normalized dosages, \textbf{97.8\% completeness}), automated 20-source daily digests, and ClickHouse marts for~3~AI~agents.
 \end{itemize}
 
 \vspace{7.5pt}
 \roleheader{ML Engineer (Full-time)}{Mars L.L.C.}{Dec 2023 - Dec 2024}
 \begin{itemize}
   \item \leadin{KPI Forecasting \& B2B Retention:} Built a time-series forecasting and monthly target-setting web service (CatBoost, Streamlit) across 6 commercial KPIs for field sales teams. Deployed a geospatial and transactional B2B churn model (SHAP) that \textbf{cut active outlet churn by 7\%}.
-  \item \leadin{Shelf Vision \& Catalog NLP:} Fine-tuned an EfficientNet-B3 detector (PyTorch, Albumentations) on field audits for display compliance and spoofed photo detection (F1 = 0.92, \textbf{+20\% display compliance}). Deployed a fine-tuned BERT model for structured attribute extraction from raw catalog titles.
+  \item \leadin{Shelf Vision \& Catalog NLP:} Fine-tuned an EfficientNet-B3 detector (PyTorch, Albumentations, F1 = 0.92) to audit shelf execution and catch spoofed field photos, and raised the share of compliant store displays by \textbf{20\%}. Deployed a fine-tuned BERT model to extract structured attributes from raw catalog titles.
 \end{itemize}
 
 % ==================== PROJECTS ====================
 \section{Selected Projects \& R\&D}
 \begin{itemize}
   \item \leadin{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (Open-Source):} Timestamped semantic video search engine (FastAPI, Qdrant) across speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP). Query-modality routing and late score fusion lifted \textbf{Hit@1 from 66\% to 90\%} vs. ASR baseline (Hit@3 = 96\%).
-  \item \leadin{Surgical LLM Assembly (Qwen4-35B-A3B, MLX):} Merged \textbf{4 open-weights models} without double quantization: kept stock Vision and lm\_head intact, transplanted target attention and expert layers, merged LoRA in BF16, and grafted an on-policy MTP draft head. A/B gating across 10+ builds and MLX patches (GPU logit mask, reasoning-only loop breaker) eliminated CJK leaks and accelerated decode by \textbf{+15-31\%} (up~to~\textbf{145~tok/s}).
+  \item \leadin{Custom LLM Merging \& MLX Inference (Qwen4-35B-A3B):} Combined \textbf{4 open-weights models} into one multimodal MoE model (layer-wise weight merge, LoRA, and speculative decoding MTP head) in a single quantization pass without losing Vision or code quality. Evaluated 10+ builds in A/B tests and patched the MLX runtime for long agentic sessions: sped up decode by \textbf{+15-31\%} (up to \textbf{145~tok/s}) and eliminated CJK token leaks and dropped tool calls.
 \end{itemize}
 
 % ==================== EDUCATION ====================
@@ -63,7 +63,7 @@ Merit Portfolio Winner. Research: \dq{}Agent-Based Modeling of Media Production 
 \begin{itemize}[itemsep=3.0pt, topsep=0.7pt]
   \item \textbf{LLM \& AI Agents:} Large Language Models (LLM), VLM, Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, MLX, Qwen, DeepSeek
   \item \textbf{Machine Learning \& Optimization:} Python, Machine Learning, Deep Learning, Natural Language Processing (NLP), PyTorch, CatBoost, LightGBM, scikit-learn, pandas, NumPy, Forecasting, Time Series, Optimization (python-mip/CBC), Calibration, Optuna, SHAP, Computer Vision (YOLO, DINOv2)
-  \item \textbf{Data, MLOps \& Languages:} SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git\sep English (B2), Russian (Native)
+  \item \textbf{Data, MLOps \& Languages:} SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Docker, Linux, Git\sep English (B2), Russian (Native)
 \end{itemize}
 }
 

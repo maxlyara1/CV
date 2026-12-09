@@ -63,7 +63,7 @@ ALLOWED_CAMEL = {
     "EfficientNet", "gRPC", "MoE", "LoRA", "QLoRA", "vLLM", "PySpark",
     "Polars", "Pydantic", "Airflow", "Playwright", "Streamlit", "Milvus",
     "Weaviate", "Pinecone", "ChromaDB", "OpenTelemetry", "Grafana",
-    "FinTech", "GxP", "NoSQL", "GeoPandas", "Scikit", "XGBoost", "GigaAM",
+    "FinTech", "GxP", "NoSQL", "GeoPandas", "Scikit", "XGBoost",
     "РАНХиГС", "ИТМО", "МФТИ", "ВШЭ", "МГУ", "СберТех", "ЯндексGPT",
 }
 
