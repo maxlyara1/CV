@@ -2,16 +2,16 @@
 \def\cvauthor{Ляра Максим Витальевич}
 \def\cvtitle{Ляра Максим Витальевич - ML / AI Systems Engineer CV}
 \def\cvbodysize{10.0pt}
-\def\cvbodylead{12.3pt}
+\def\cvbodylead{12.0pt}
 \input{cv_common.tex}
 
 % Balanced executive 1-page vertical rhythm (keeps 1.2cm margins & 10.0pt body)
-\titlespacing*{\section}{0pt}{9.0pt}{3.4pt}
+\titlespacing*{\section}{0pt}{7.2pt}{2.8pt}
 \setlist[itemize]{
   leftmargin=1.15em,
   label={\color{accent}\textbullet},
-  itemsep=3.5pt,
-  topsep=0.9pt,
+  itemsep=3.0pt,
+  topsep=0.7pt,
   parsep=0pt,
   partopsep=0pt
 }
@@ -30,13 +30,13 @@
 
 \roleheader{ML / AI Systems Engineer}{АО \dq{}Акрихин\dq{}}{Март 2025 - настоящее время}
 \begin{itemize}
-  \item \leadin{AI-агенты и надежность платформы (152-ФЗ):} Вывел в прод \textbf{13 профильных AI-агентов} (FastAPI, LangGraph: генерация и правка PPTX/PDF с визуальной проверкой, двухшаговые сценарии с верификацией действий, CRM-ассистент). Внедрил каскад облачных LLM, деградацию за \textbf{10-15~с} вместо 5-мин зависаний, маскирование PII (152-ФЗ), \textbf{7 изолированных read-only контуров} ClickHouse, LLM-as-a-Judge и Kafka CDC.
+  \item \leadin{Корпоративные AI-агенты (152-ФЗ):} Вывел в прод \textbf{13 профильных AI-агентов} (FastAPI, LangGraph, MCP): генерация и правка презентаций PPTX/PDF по данным продаж с визуальной проверкой слайдов, двухшаговые сценарии с верификацией действий, CRM-ассистент. Построил контур контроля и безопасности: автоматическая оценка качества (\textbf{LLM-as-a-Judge}), аналитика через Kafka CDC в ClickHouse, кэширование префикса промптов, маскирование PII (152-ФЗ) и read-only изоляция доступов~к~БД.
   \item \leadin{Гибридный RAG и Text-to-SQL:} Построил поиск (Qdrant, BM25, Cross-Encoder) и AST-валидированный Text-to-SQL (sqlglot) по \textasciitilde{}2~600 версиям производственных регламентов (225~тыс. фрагментов), 625 внутренним документам с OCR (Docling) и витринам отклонений: точность \textbf{98.5\%}, фильтрованный поиск ускорен с 40-60~с до \textbf{0.12~с}.
   \item \leadin{Оптимизация страховых запасов:} Внедрил систему ежемесячного расчета нормативов по 195 препаратам (10 циклов: целочисленная оптимизация python-mip/CBC, калиброванный CatBoost и SHAP). На годовом ретротесте (2~081 решение) снизил \textbf{случаи дефектуры на 24\%} (5.9\% vs 7.7\%) при \textbf{-15\% стоимости запасов} (\href{https://globalcio.ru/projectoftheyear/list/62050/}{Global CIO \dq{}Проект года 2026\dq{}}).
   \item \leadin{Мониторинг розничных цен:} С нуля построил ежедневный сбор цен в 75 городах (58 аптечных сетей: прямые API, Playwright, витрины ClickHouse для 3 AI-агентов) и нормализовал 200+ склеенных дозировок и фасовок. Резервный LLM-парсинг строго при смене верстки обеспечил \textbf{полноту~рядов~97.8\%}.
 \end{itemize}
 
-\vspace{6.5pt}
+\vspace{5.0pt}
 \roleheader{ML Engineer}{Mars L.L.C.}{Декабрь 2023 - Декабрь 2024}
 \begin{itemize}
   \item \leadin{Прогнозирование KPI и удержание B2B:} Разработал веб-сервис (CatBoost, Streamlit) прогнозирования временных рядов и расчета планов по 6 коммерческим KPI для полевых команд. Внедрил модель оттока розничных B2B-точек по геоданным и заказам (SHAP) и \textbf{снизил отток активной базы на~7\%}.
@@ -47,20 +47,20 @@
 \section{Проекты и исследования (R\&D)}
 \begin{itemize}
   \item \leadin{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (открытый код):} Движок смыслового поиска видеосцен с таймкодами (FastAPI, Qdrant) по речи (Whisper Turbo), тексту в кадре (EasyOCR) и описаниям кадров (BLIP). Маршрутизация модальностей и late fusion повысили \textbf{Hit@1 с 66\% до 90\%} к ASR-бейзлайну (Hit@3 = 96\%).
-  \item \leadin{Сборка и оптимизация локальной LLM (Qwen4-35B-A3B, MLX):} Собрал кастомную MoE-модель из BF16-слоев, LoRA и MTP-головы в один проход квантования (без деградации весов) и доработал MLX-рантайм под длинные агентные сессии. В контрольном A/B против стока ускорил генерацию на \textbf{+19\% на контексте 35k} (до \textbf{145~tok/s}) при точном совпадении greedy-ответов и убрал утечки CJK-токенов и обрывы tool-вызовов.
+  \item \leadin{Хирургическая сборка мультимодальной LLM (Qwen4-35B-A3B, MLX):} Склеил единую MoE-модель из \textbf{4 open-weights моделей} на уровне тензоров: оставил стоковые Vision и lm\_head нетронутыми, перенес целевые слои внимания и экспертов, объединил LoRA в BF16 без двойного квантования и привил откалиброванную MTP-голову. Отбор \textbf{10+ кандидатов} по A/B (код, tool-вызовы, Vision) и патчи MLX-движка (GPU-маска логитов, антизацикливание только в рассуждении) сохранили Vision и код, убрали CJK-утечки и ускорили декод на \textbf{+15-31\%} (до \textbf{145~tok/s}).
 \end{itemize}
 
 % ==================== EDUCATION ====================
 \section{Образование}
 \eduheader{Университет ИТМО}{Магистратура \dq{}Искусственный интеллект и поведенческая экономика\dq{}}{2026 - 2028}
-Победитель конкурса портфолио. НИР: \dq{}Агентное моделирование структуры производства медиапродукта с отслеживанием динамики общественного мнения потребителей в условиях регуляторных воздействий\dq{} (\href{https://github.com/maxlyara1/motion-picture-abm}{репозиторий}, \href{https://maxlyara1.github.io/motion-picture-abm/}{интерактивная схема}).\par\vspace{7.5pt}
+Победитель конкурса портфолио. НИР: \dq{}Агентное моделирование структуры производства медиапродукта с отслеживанием динамики общественного мнения потребителей в условиях регуляторных воздействий\dq{} (\href{https://github.com/maxlyara1/motion-picture-abm}{репозиторий}, \href{https://maxlyara1.github.io/motion-picture-abm/}{интерактивная схема}).\par\vspace{6.0pt}
 \eduheader{РАНХиГС (Москва)}{Бакалавриат \dq{}Цифровая экономика\dq{}}{2022 - 2026}
-Призер индустриального хакатона RedLab по детекции аномалий во временных рядах (3 место).
+Призер индустриального хакатона RedLab по детекции аномалий во временных рядах (\href{https://drive.google.com/file/d/1aoDwQMpTtRCQLA630KmNaOZqvKnuw1dM/view?usp=sharing}{3~место,~сертификат}).
 
 % ==================== SKILLS ====================
 \section{Навыки}
-{\skillsfont\fontsize{9.3pt}{11.3pt}\selectfont
-\begin{itemize}[itemsep=2.8pt, topsep=0.6pt]
+{\skillsfont\fontsize{9.2pt}{11.0pt}\selectfont
+\begin{itemize}[itemsep=2.2pt, topsep=0.4pt]
   \item \textbf{LLM и AI-агенты:} Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL (sqlglot), Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, EasyOCR, MLX, Qwen, DeepSeek, YandexGPT
   \item \textbf{Machine Learning и оптимизация:} Python, Machine Learning, Deep Learning, Natural Language Processing (NLP), PyTorch, CatBoost, LightGBM, scikit-learn, pandas, NumPy, Forecasting, Time Series, Optimization (python-mip / CBC), Optuna, SHAP, Computer Vision (YOLO, DINOv2)
   \item \textbf{Инфраструктура, MLOps и языки:} SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git\sep Русский (родной), Английский (B2)
