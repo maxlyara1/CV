@@ -1,0 +1,56 @@
+\def\cvauthor{Maksim Lyara}
+\def\cvtitle{Maksim Lyara - Data Scientist / Applied ML Engineer CV}
+\def\cvbodysize{10.1pt}
+\def\cvbodylead{13.4pt}
+\input{cv_common.tex}
+
+\geometry{a4paper, left=1.28cm, right=1.28cm, top=1.35cm, bottom=1.35cm}
+\titlespacing*{\section}{0pt}{11.2pt}{4.4pt}
+\setlist[itemize]{leftmargin=1.15em, label={\color{accent}\textbullet}, itemsep=5.8pt, topsep=0.9pt, parsep=0pt, partopsep=0pt}
+
+\begin{document}
+\bodyfont
+
+\cvheader{Maksim Lyara}%
+{Data Scientist / Applied ML Engineer\sep 3 Years Full-Time Production Experience:\\Forecasting, Optimization \& ML Systems}%
+{Moscow (Open to Relocation)\sep\href{mailto:maks.lyara@gmail.com}{maks.lyara@gmail.com}\sep\href{tel:+79119600866}{+7 (911) 960-08-66}\sep\href{https://www.linkedin.com/in/maksim-lyara-4b6441319/}{LinkedIn}\sep\href{https://github.com/maxlyara1}{github.com/maxlyara1}}
+
+\section*{Work Experience}
+
+\roleheader{Data Scientist / ML Engineer (Full-time)}{JSC Akrikhin}{Mar 2025 - Present}
+\begin{itemize}
+  \item \leadin{Safety Stock Optimization:} Deployed a monthly inventory engine across 195 SKUs (10 cycles: python-mip/CBC, calibrated CatBoost, SHAP/Waterfall). Cut \textbf{stockout incidents by 24\%} (5.9\% vs. 7.7\%) at \textbf{-15\% inventory value} on 2,081 backtest decisions (\href{https://globalcio.ru/projectoftheyear/list/62050/}{Global CIO Project of the Year 2026 Award}).
+  \item \leadin{Retail Price Intelligence:} Built daily price ingestion from scratch across 75 cities and 58 pharmacy chains (direct APIs, Playwright, ClickHouse marts for 3 AI agents), resolving 200+ merged dosage SKUs and filtering price anomalies. Selector-break LLM fallback maintained \textbf{97.8\% time-series completeness}.
+  \item \leadin{Hybrid RAG \& Text-to-SQL:} Built hybrid retrieval (Qdrant, BM25, Cross-Encoder) and AST-validated Text-to-SQL (sqlglot) across \char126{}2,600 manufacturing SOP versions (225k chunks), 625 scanned policies (Docling, OCR), and quality marts, reaching \textbf{98.5\% QA accuracy} and cutting filtered search from 40-60s timeouts to \textbf{0.12s}.
+  \item \leadin{Production AI Agents \& Reliability:} Deployed \textbf{13 domain AI agents} (FastAPI, LangGraph) for visually verified PPTX/PDF deck generation, CRM analytics, and operational workflows. Built pre-first-token LLM failover, 10-15s fallback (vs. 5-min hangs), PII redaction \& data-privacy compliance, \textbf{7 isolated read-only ClickHouse domains}, LLM-as-a-Judge, and Kafka CDC.
+\end{itemize}
+
+\vspace{8.0pt}
+\roleheader{Data Scientist / ML Engineer (Full-time)}{Mars L.L.C.}{Dec 2023 - Dec 2024}
+\begin{itemize}
+  \item \leadin{KPI Forecasting \& B2B Retention:} Built an internal forecasting and target-setting service (CatBoost, Streamlit) across 6 commercial KPIs for field teams, replacing manual Excel planning. Deployed a geospatial and transactional B2B churn model (SHAP), \textbf{cutting active outlet churn by 7\%}.
+  \item \leadin{Shelf Vision \& Catalog NLP:} Fine-tuned an EfficientNet-B3 detector (PyTorch, Albumentations) on field audits for display compliance and spoofed photo detection (F1 = 0.92, \textbf{+20\% display compliance}). Deployed a BERT model extracting structured product attributes from raw catalog titles.
+\end{itemize}
+
+\section*{Selected Projects \& R\&D}
+\begin{itemize}
+  \item \leadin{L2 Orderbook Replay \& Validation:} Built gRPC collector, C decoder for 4.4-year L2 archive (31 GB, 1,166 days), and Point-in-Time DuckDB store. Validated strategies via Combinatorial Purged CV (\textbf{PBO < 0.35}) and placebo tests (p < 0.05), reaching \textbf{Sharpe > 2.2} (-6.6\% MaxDD) net of 5-level slippage.
+  \item \leadin{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (Open-Source):} Timestamped semantic video search engine (FastAPI, Qdrant) indexing speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP). Query-modality routing and late score fusion lifted \textbf{Hit@1 from 66\% to 90\%} vs. ASR baseline (Hit@3 = 96\%).
+\end{itemize}
+
+\section*{Education}
+\eduheader{ITMO University}{M.Sc. in Artificial Intelligence \& Behavioral Economics}{2026 - 2028}
+Merit Portfolio Winner. Research: agent-based and econometric modeling of regulated media markets.
+\par\vspace{7.5pt}
+\eduheader{RANEPA}{B.Sc. in Digital Economics}{2022 - 2026}
+GPA: 4.33/5.0. 3rd Place, RedLab Industrial Hackathon on Time-Series Anomaly Detection.
+
+\section*{Technical Skills}
+{\fontsize{9.5pt}{12.0pt}\selectfont
+\begin{itemize}[itemsep=3.6pt]
+  \item \textbf{Machine Learning \& Optimization:} Python, C, Machine Learning, Forecasting, Time Series, Optimization (python-mip/CBC), CatBoost, LightGBM, scikit-learn, pandas, NumPy, Calibration, Combinatorial Purged CV, Optuna, SHAP, Deep Learning, PyTorch, Computer Vision (YOLO, DINOv2)
+  \item \textbf{NLP, LLM \& Retrieval:} Natural Language Processing (NLP), Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), PII, BERT, Docling
+  \item \textbf{Data, MLOps \& Languages:} SQL, ClickHouse, DuckDB, PostgreSQL, Airflow 3, ETL, MLOps, FastAPI, REST API, gRPC, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git\sep English (B2), Russian (Native)
+\end{itemize}}
+
+\end{document}

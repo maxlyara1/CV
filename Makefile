@@ -1,20 +1,32 @@
-XELATEX := xelatex -interaction=nonstopmode -halt-on-error
+LUALATEX := lualatex -interaction=nonstopmode -halt-on-error
+VERIFY   := python3 scripts/verify_ats.py
 
-.PHONY: all ru en clean
+PDFS := Lyara_MLE_CV.pdf Lyara_MLE_CV_EN.pdf Lyara_DS_CV.pdf Lyara_DS_CV_EN.pdf Lyara_MLE_CV_EU_2p.pdf
 
-all: ru en clean
+.PHONY: all mle-ru mle-en ds-ru ds-en eu-2p verify clean
 
-ru: Lyara_MLE_CV.pdf
+all: $(PDFS)
 
-en: Lyara_MLE_CV_EN.pdf
+mle-ru: Lyara_MLE_CV.pdf
 
-Lyara_MLE_CV.pdf: Lyara_MLE_CV.tex
-	$(XELATEX) Lyara_MLE_CV.tex
-	$(XELATEX) Lyara_MLE_CV.tex
+mle-en: Lyara_MLE_CV_EN.pdf
 
-Lyara_MLE_CV_EN.pdf: Lyara_MLE_CV_EN.tex
-	$(XELATEX) Lyara_MLE_CV_EN.tex
-	$(XELATEX) Lyara_MLE_CV_EN.tex
+ds-ru: Lyara_DS_CV.pdf
+
+ds-en: Lyara_DS_CV_EN.pdf
+
+eu-2p: Lyara_MLE_CV_EU_2p.pdf
+
+%.pdf: %.tex cv_common.tex
+	$(LUALATEX) $<
+	$(LUALATEX) $<
+
+verify: all
+	$(VERIFY) Lyara_MLE_CV.pdf --pages 1 --nda-audit
+	$(VERIFY) Lyara_MLE_CV_EN.pdf --pages 1 --nda-audit --eu-clean
+	$(VERIFY) Lyara_DS_CV.pdf --pages 1 --nda-audit
+	$(VERIFY) Lyara_DS_CV_EN.pdf --pages 1 --nda-audit --eu-clean
+	$(VERIFY) Lyara_MLE_CV_EU_2p.pdf --pages 2 --nda-audit --eu-clean
 
 clean:
 	rm -f *.aux *.log *.out *.toc *.synctex.gz

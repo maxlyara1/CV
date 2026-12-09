@@ -1,69 +1,17 @@
-\documentclass[a4paper,10pt]{article}
-\usepackage[english,russian]{babel}
-\usepackage{fontspec}
-\setmainfont[Ligatures=TeXOff]{Arial}
-\setsansfont[Ligatures=TeXOff]{Arial}
-\newfontfamily\cyrillicfont[Ligatures=TeXOff]{Arial}
-\newfontfamily\cyrillicfontsf[Ligatures=TeXOff]{Arial}
+\def\cvlangru{1}
+\def\cvauthor{Ляра Максим Витальевич}
+\def\cvtitle{Ляра Максим Витальевич - ML / AI Systems Engineer CV}
+\def\cvbodysize{10.0pt}
+\def\cvbodylead{12.1pt}
+\input{cv_common.tex}
 
-\usepackage{geometry}
-\geometry{a4paper, left=0.95cm, right=0.95cm, top=0.72cm, bottom=0.72cm}
-
-\usepackage{xcolor}
-\definecolor{accent}{RGB}{15, 44, 89}
-\definecolor{muted}{RGB}{82, 94, 110}
-\definecolor{rulecolor}{RGB}{190, 200, 214}
-
-\usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage[unicode, pdfusetitle]{hyperref}
-\hypersetup{
-    colorlinks=true,
-    urlcolor=accent,
-    linkcolor=accent,
-    pdfauthor={Ляра Максим Витальевич},
-    pdftitle={Ляра Максим Витальевич - ML / AI Systems Engineer CV}
-}
-
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\emergencystretch=2.6em
-\hbadness=3500
-\hyphenpenalty=800
-\exhyphenpenalty=400
-
-% Straight ASCII double quote macro preserving trailing spaces
-\providecommand{\dq}{}
-\renewcommand{\dq}{\symbol{34}}
-\newcommand{\sep}{\hspace{0.45em}\textbar\hspace{0.45em}}
-
-% Body font sizing (>= 9.0pt for crisp readability)
-\newcommand{\bodyfont}{\fontsize{9.05pt}{10.95pt}\selectfont}
-
-% Muted stack subline tightly bound to its parent bullet (Gestalt proximity)
-\newcommand{\tech}[1]{%
-  \par\nopagebreak\vspace{0.65pt}%
-  {\fontsize{8.25pt}{9.6pt}\selectfont\color{muted}\textbf{Стек:} #1}%
-}
-
-% Section formatting
-\titleformat{\section}
-  {\fontsize{10.0pt}{11.5pt}\selectfont\bfseries\color{accent}}
-  {}{0em}{\MakeUppercase}[\vspace{-2.5pt}{\color{rulecolor}\titlerule[0.65pt]}]
-\titlespacing*{\section}{0pt}{4.6pt}{2.1pt}
-
-% Role header helper
-\newcommand{\roleheader}[3]{%
-  \noindent{\fontsize{9.6pt}{11.4pt}\selectfont\textbf{#1}\sep\textbf{\color{accent}#2} \hfill \textbf{\color{muted}#3}}\par\vspace{1.4pt}%
-}
-
-% Airy structured bullet list with clear separation between blocks
+% Balanced executive 1-page vertical rhythm (keeps 1.2cm margins & 10.0pt body)
+\titlespacing*{\section}{0pt}{8.0pt}{3.2pt}
 \setlist[itemize]{
-  leftmargin=1.05em,
-  label={\color{accent}\tiny\raisebox{0.3ex}{$\bullet$}},
-  itemsep=2.2pt,
-  topsep=0.65pt,
+  leftmargin=1.15em,
+  label={\color{accent}\textbullet},
+  itemsep=3.5pt,
+  topsep=0.9pt,
   parsep=0pt,
   partopsep=0pt
 }
@@ -72,80 +20,50 @@
 \bodyfont
 
 % ==================== HEADER ====================
-\begin{center}
-  {\fontsize{17.4pt}{20.2pt}\selectfont\textbf{Ляра Максим Витальевич}}\\[2.8pt]
-  {\fontsize{10.1pt}{12.0pt}\selectfont\textbf{\color{accent}ML / AI Systems Engineer (AI-агенты, гибридный RAG, прогнозирование и оптимизация)}}\\[3.4pt]
-  {\fontsize{9.3pt}{11.1pt}\selectfont
-    Москва\sep\href{https://t.me/maxlyara1}{Telegram: @maxlyara1}\sep\href{mailto:maks.lyara@gmail.com}{maks.lyara@gmail.com}\sep\href{tel:+79119600866}{+7 (911) 960-08-66}\sep\href{https://github.com/maxlyara1}{github.com/maxlyara1}
-  }
-\end{center}
-\vspace{-2.4pt}
-
-% ==================== SUMMARY ====================
-\section{Профиль}
-ML / AI Systems Engineer с 3 годами коммерческого опыта в фармацевтике и FMCG. Разрабатываю и вывожу в промышленную эксплуатацию корпоративных AI-агентов, системы гибридного поиска (RAG), модели прогнозирования спроса и математической оптимизации - от постановки задачи и пайплайнов данных до отказоустойчивых сервисов и автоматического контроля качества.
+\cvheader{Ляра Максим Витальевич}%
+  {ML / AI Systems Engineer\sep 3 года опыта в продакшене:\\мультиагентные LLM-системы, гибридный RAG, прогнозирование и оптимизация}%
+  {Москва\sep\href{https://t.me/maxlyara1}{Telegram: @maxlyara1}\sep\href{mailto:maks.lyara@gmail.com}{maks.lyara@gmail.com}\sep\href{tel:+79119600866}{+7 (911) 960-08-66}\sep\href{https://www.linkedin.com/in/maksim-lyara-4b6441319/}{LinkedIn}\sep\href{https://github.com/maxlyara1}{github.com/maxlyara1}}
+\vspace{1.5pt}
 
 % ==================== EXPERIENCE ====================
 \section{Опыт работы}
 
 \roleheader{ML / AI Systems Engineer}{АО \dq{}Акрихин\dq{}}{Март 2025 - настоящее время}
 \begin{itemize}
-  \item \textbf{Корпоративная платформа AI-агентов (152-ФЗ):} Запустил \textbf{13 профильных AI-агентов} в едином веб-интерфейсе (генерация и редактирование презентаций PPTX/PDF по данным продаж с визуальной проверкой, поддержка полевых команд, операционные задачи). Модули платформы: бесшовное переключение облачных LLM-провайдеров при сбоях, обезличивание персональных данных под 152-ФЗ, кэширование префикса промптов, разграничение \mbox{read-only} доступов агентов к БД по группам данных, автоматический контроль качества ответов и сбор аналитической телеметрии через Kafka CDC в ClickHouse.
-  \tech{FastAPI, LangGraph, MCP, PostgreSQL, ClickHouse, Kafka (CDC), LLM APIs (Qwen, DeepSeek, YandexGPT)}
-
-  \item \textbf{Гибридный RAG и Text-to-SQL для производства и качества:} Построил систему поиска и проверенных SQL-запросов по \textbf{\textasciitilde{}2~600 версиям производственных регламентов} (225 тыс. фрагментов), \textbf{625 ЛНА} с автодетектом сканов и OCR и базе отклонений. Точность ответов \textbf{98.5\%} на контрольной выборке службы качества при фильтрованном поиске за \textbf{0.12~с}.
-  \tech{Docling, Qdrant, \mbox{Qwen3-Embedding}, BM25, \mbox{Cross-Encoder}, sqlglot}
-
-  \item \textbf{Мониторинг и аналитика розничных цен аптек:} С нуля построил ежедневный сбор цен в \textbf{75 городах} (\textbf{58 аптечных сетей}) через прямые API- и HTML-парсеры с резервным извлечением через дешевую LLM при смене верстки (\textbf{полнота 97.8\%} при \textbf{3-кратной экономии токенов}). Нормализовал справочник дозировок и упаковок; витрины для \textbf{3 аналитических AI-агентов}.
-  \tech{Python, Playwright, ClickHouse}
-
-  \item \textbf{Оптимизация страховых запасов:} Разработал систему расчета нормативов по \textbf{195 препаратам} (целочисленная оптимизация и градиентный бустинг с калибровкой вероятностей; \textbf{10 регулярных ежемесячных циклов} с факторным разбором SHAP + Waterfall; кейс \href{https://globalcio.ru/projectoftheyear/list/62050/}{Global CIO \dq{}Проект года 2026\dq{}}). На годовом ретротесте (2~081 решение) система дала \textbf{-24\% случаев дефектуры} (5.9\% vs 7.7\%) при \textbf{-15\% стоимости запасов}.
-  \tech{\mbox{python-mip} (CBC), CatBoost, Optuna, SHAP, ClickHouse, DataLens}
-
-  \item \textbf{Архитектура и надежность пайплайнов данных (Airflow 3):} Провел рефакторинг оркестрации и перевел регулярные пайплайны данных и ML на Airflow 3: единая конфигурация проектов, мониторинг и алертинг сбоев, упорядоченная сборка витрин.
-  \tech{Airflow 3, ClickHouse, PostgreSQL, Kafka (Debezium CDC), Docker}
-
-  \item \textbf{Компьютерное зрение для аудита аптечной полки:} Настроил автопредразметку и контроль в Label Studio, дообучил и сравнил детекторы упаковок (\textbf{YOLOv12} vs \textbf{YOLOv8}), проработал двухэтапное распознавание полки (\textbf{DINOv2}).
-  \tech{PyTorch, YOLOv8, YOLOv12, DINOv2, Label Studio, MinIO (S3)}
+  \item \leadin{AI-агенты и надежность платформы (152-ФЗ):} Вывел в прод \textbf{13 профильных AI-агентов} (FastAPI, LangGraph: генерация и правка PPTX/PDF с визуальной проверкой, CRM-ассистент, операционные задачи). Внедрил каскад облачных LLM, деградацию за \textbf{10-15~с} вместо 5-мин зависаний, маскирование PII (152-ФЗ), \textbf{7 изолированных read-only контуров} ClickHouse, LLM-as-a-Judge и Kafka CDC.
+  \item \leadin{Гибридный RAG и Text-to-SQL:} Построил поиск (Qdrant, BM25, Cross-Encoder) и AST-валидированный Text-to-SQL (sqlglot) по \textasciitilde{}2~600 версиям производственных регламентов (225~тыс. фрагментов), 625 внутренним документам с OCR (Docling) и витринам отклонений: точность \textbf{98.5\%}, фильтрованный поиск ускорен с 40-60~с до \textbf{0.12~с}.
+  \item \leadin{Оптимизация страховых запасов:} Внедрил систему ежемесячного расчета нормативов по 195 препаратам (10 циклов: целочисленная оптимизация python-mip/CBC, калиброванный CatBoost, SHAP и Waterfall). На годовом ретротесте (2~081 решение) снизил \textbf{случаи дефектуры на 24\%} (5.9\% vs 7.7\%) при \textbf{-15\% стоимости запасов} (\href{https://globalcio.ru/projectoftheyear/list/62050/}{Global CIO \dq{}Проект года 2026\dq{}}).
+  \item \leadin{Мониторинг розничных цен:} С нуля построил ежедневный сбор цен в 75 городах (58 аптечных сетей: прямые API, Playwright, витрины ClickHouse для 3 AI-агентов), разделив 200+ склеенных дозировок и отфильтровав ценовые выбросы. Резервный LLM-парсинг строго при поломке селекторов верстки обеспечил \textbf{полноту рядов 97.8\%}.
 \end{itemize}
 
-\vspace{2.4pt}
+\vspace{6.5pt}
 \roleheader{ML Engineer}{Mars L.L.C.}{Декабрь 2023 - Декабрь 2024}
 \begin{itemize}
-  \item \textbf{Постановка целей по продажам и удержание клиентов:} Разработал внутренний веб-сервис прогнозирования и расчета планов по \textbf{6 коммерческим KPI} для полевых команд взамен ручных Excel-сводок. Внедрил модель прогноза оттока розничных B2B-точек по геоданным и истории заказов, \textbf{снизив отток активной базы на 7\%}.
-  \tech{Python, CatBoost, SHAP, Streamlit}
-
-  \item \textbf{Контроль полочной выкладки и обработка каталога:} Дообучил модель проверки выкладки и выявления поддельных фотоотчетов полевых сотрудников (\textbf{F1 = 0.92}, \textbf{+20\% к соблюдению стандартов выкладки}). Внедрил BERT-модель для автоматического извлечения характеристик товаров из неструктурированных наименований.
-  \tech{PyTorch, \mbox{EfficientNet-B3}, Albumentations, BERT}
+  \item \leadin{Прогнозирование KPI и удержание B2B:} Разработал веб-сервис (CatBoost, Streamlit) прогнозирования и расчета планов по 6 коммерческим KPI для полевых команд взамен сводок Excel. Внедрил модель оттока розничных B2B-точек по геоданным и заказам (SHAP), \textbf{снизив отток активной базы на~7\%}.
+  \item \leadin{Компьютерное зрение и NLP-каталог:} Дообучил детектор соблюдения выкладки и поддельных полевых фотоотчетов (PyTorch, EfficientNet-B3: F1 = 0.92, \textbf{+20\% к соблюдению стандартов}). Внедрил модель BERT для автоматического извлечения структурированных атрибутов товаров из сырых наименований~каталога.
 \end{itemize}
 
 % ==================== PROJECTS ====================
 \section{Проекты и исследования (R\&D)}
 \begin{itemize}
-  \item \textbf{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (открытый код):} Система смыслового поиска видео и сцен с таймкодами по речи, тексту в кадре и изображению. Маршрутизация запроса и объединение оценок модальностей повысили \textbf{Hit@1 с 66\% до 90\%} (\textbf{Hit@3 = 96\%}).
-  \tech{FastAPI, Qdrant, Whisper Turbo, EasyOCR, BLIP, \mbox{Qwen3-Embedding}}
-
-  \item \textbf{Количественная торговая система и L2-симулятор MOEX (собственный R\&D):} Асинхронный gRPC-сбор стаканов L2, C-декодер 4.4-летнего архива (31~ГБ, 1~166~дн.) и портфель некоррелированных стратегий (овернайт акций, импульс фьючерсов валюты и индекса поверх LQDT). Отбор через Combinatorial Purged CV (\textbf{PBO < 0.35}) и плацебо-тесты; с комиссиями, проскальзыванием и НДФЛ: \textbf{36.6\% годовых чистыми} (\textbf{+20~п.п.} к LQDT), \textbf{MaxDD -6.6\%}, \textbf{Sharpe > 2.2} (live forward-тест).
-  \tech{Python, C, gRPC, DuckDB, Parquet, FastAPI, Combinatorial Purged CV}
-
-  \item \textbf{Локальный LLM-инференс и спекулятивное декодирование (Apple Silicon / MLX):} Реализовал 3-фазную оффлайн self-distillation (Top-64 KL) 60M backbone MTP-головы при замороженных 512 MoE-экспертах со смешанным \mbox{4-bit/8-bit} квантованием и контролем переобучения через holdout Decision Gate (\textbf{+21\% end-to-end tok/s} на контексте \textasciitilde{}60k, acceptance \textbf{D\textsubscript{1}: 60.5\% -> 73.6\%}); оптимизировал гибридный GDN prefix-cache и SSD-оффлоад N-gram эмбеддингов (\textbf{-31~ГБ памяти}).
-  \tech{Python, MLX, PyTorch, Speculative Decoding (MTP), Quantization (4-bit/8-bit)}
+  \item \leadin{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (открытый код):} Движок смыслового поиска видеосцен с таймкодами (FastAPI, Qdrant) по речи (Whisper Turbo), тексту в кадре (EasyOCR) и описаниям кадров (BLIP). Маршрутизация модальностей и late fusion повысили \textbf{Hit@1 с 66\% до 90\%} к ASR-бейзлайну (Hit@3 = 96\%).
+  \item \leadin{Локальный LLM-инференс (Apple Silicon / MLX):} Реализовал 3-фазную self-distillation (Top-64 KL) 60M MTP-головы (512 замороженных MoE-экспертов, 4/8-bit квантование, holdout-валидация: \textbf{+21\% end-to-end tok/s} на контексте \textasciitilde{}60k, D1 acceptance 60.5\% -> 73.6\%). Оптимизировал гибридный linear-attention (GDN) prefix-cache и SSD-оффлоад (-31~ГБ ОЗУ).
 \end{itemize}
 
 % ==================== EDUCATION ====================
 \section{Образование}
-\noindent\textbf{Университет ИТМО}\sep Магистратура \dq{}Искусственный интеллект и поведенческая экономика\dq{} \hfill \textbf{\color{muted}2026 - 2028}\par
-\noindent Победитель конкурса портфолио. НИР: агентное моделирование и эконометрика медиарынков с учетом регуляторики.\par\vspace{2.2pt}
-\noindent\textbf{РАНХиГС (Москва)}\sep Бакалавриат \dq{}Цифровая экономика\dq{}, ИЭМИТ \hfill \textbf{\color{muted}2022 - 2026}\par
-\noindent Средний балл: 4.37/5.0. Призер индустриального хакатона RedLab по поиску аномалий во временных рядах (3 место).
+\eduheader{Университет ИТМО}{Магистратура \dq{}Искусственный интеллект и поведенческая экономика\dq{}}{2026 - 2028}
+Победитель конкурса портфолио. НИР: агентное и эконометрическое моделирование медиарынков с~учетом~регуляторики.\par\vspace{7.5pt}
+\eduheader{РАНХиГС (Москва)}{Бакалавриат \dq{}Цифровая экономика\dq{}}{2022 - 2026}
+Средний балл: 4.33/5.0. Призер индустриального хакатона RedLab по детекции аномалий во временных рядах (3 место).
 
 % ==================== SKILLS ====================
 \section{Навыки}
-{\fontsize{7.7pt}{9.2pt}\selectfont
-\begin{itemize}[itemsep=1.3pt, topsep=0.5pt]
-  \item \textbf{LLM и AI-агенты:} FastAPI, LangGraph, MCP, Qdrant, BM25, \mbox{Cross-Encoder}, Docling, EasyOCR, \mbox{Text-to-SQL}, MLX, Qwen, DeepSeek, YandexGPT
-  \item \textbf{ML и оптимизация:} Python, C, PyTorch, CatBoost, LightGBM, \mbox{scikit-learn}, Optuna, SHAP, \mbox{python-mip} (CBC), Time Series, Calibration, YOLO, DINOv2
-  \item \textbf{Инфраструктура и языки:} Airflow 3, ClickHouse, DuckDB, PostgreSQL, Kafka (CDC), gRPC, Docker, Git; Русский (родной), \mbox{Английский (B2)}
+{\skillsfont\fontsize{9.3pt}{11.3pt}\selectfont
+\begin{itemize}[itemsep=2.8pt, topsep=0.6pt]
+  \item \textbf{LLM и AI-агенты:} Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL (sqlglot), Evaluation (LLM-as-a-Judge), PII, Docling, EasyOCR, MLX, Qwen, DeepSeek, YandexGPT
+  \item \textbf{Machine Learning и оптимизация:} Python, Machine Learning, Deep Learning, Natural Language Processing (NLP), PyTorch, CatBoost, LightGBM, scikit-learn, pandas, NumPy, Forecasting, Time Series, Optimization (python-mip / CBC), Optuna, SHAP, Computer Vision (YOLO, DINOv2)
+  \item \textbf{Инфраструктура, MLOps и языки:} SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git\sep Русский (родной), Английский (B2)
 \end{itemize}
 }
 

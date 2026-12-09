@@ -1,0 +1,344 @@
+% ==============================================================================
+% cv_common.tex — Shared SSOT LuaLaTeX Preamble for 100% ATS-Clean Executive CVs
+%
+% Engine: LuaHBTeX (lualatex -interaction=nonstopmode -halt-on-error)
+% Font:   IBM Plex Sans (TeX Live OpenType CFF, UPM=1000, full Cyrillic + Latin)
+%
+% Optional toggles to set BEFORE \input{cv_common.tex}:
+%   \def\cvlangru{1}          % Enable Russian + English babel (default: English)
+%   \def\cvtwopage{1}         % 2-page EU Master mode (10.2pt body, 1.35cm margins,
+%                             % subtle footer "Maksim Lyara | Page X of Y")
+%   \def\cvauthor{...}        % PDF Author metadata & 2-page footer name
+%   \def\cvtitle{...}         % PDF Title metadata
+%   \def\cvbodysize{9.8pt}    % Optional body font size override
+%   \def\cvbodylead{11.7pt}   % Optional body leading override
+%
+% Public Macros for CV Body Files:
+%   \bodyfont                 % Apply body font right after \begin{document}
+%   \skillsfont               % Apply skills block font size (9.1pt 1p / 9.6pt 2p)
+%   \cvheader{Name}{RoleLine}{ContactLine}
+%   \roleheader{Title}{Company}{DateRange}
+%   \eduheader{Institution}{DegreeLine}{DateRange}
+%   \cvrightline{Left}{Right} % Low-level flush-right single-line ATS helper
+%   \leadin{Title:}           % Executive slate-navy Medium lead-in (no bold-blindness)
+%   \tech{...}                % Optional muted stack subline
+%   \sep                      % ATS-safe pipe separator with real U+0020 spaces
+%   \dq                       % Straight ASCII double quote (U+0022)
+% ==============================================================================
+\documentclass[a4paper,10pt]{article}
+
+\ifdefined\cvlangru
+  \usepackage[english,russian]{babel}
+\else
+  \usepackage[english]{babel}
+\fi
+
+\usepackage{luacode}
+
+% ------------------------------------------------------------------------------
+% 1. LuaTeX ATS Engine (must load BEFORE fontspec)
+% ------------------------------------------------------------------------------
+\begin{luacode*}
+-- (A) Set constant 0.342em advance width for U+0020 space glyph directly in
+-- OpenType font metrics before PDF /W generation:
+--   * Uniform /W=342 across all sizes -> >= 3.05pt at 9pt, 3.35pt at 9.8pt,
+--     3.49pt at 10.2pt (0.0% inter-word gaps < 3.0pt).
+--   * Zero TJ kerns after spaces -> zero pypdf bold-edge phantom splits.
+luatexbase.add_to_callback("luaotfload.patch_font", function(tfmdata, specification)
+  if tfmdata and tfmdata.characters and tfmdata.characters[32] then
+    local c32 = tfmdata.characters[32]
+    local sz = tfmdata.size or 655360
+    local target = math.floor(sz * 0.342)
+    if (c32.width or 0) < target then
+      c32.width = target
+      if tfmdata.parameters then
+        tfmdata.parameters.space = target
+        tfmdata.parameters.space_stretch = 0
+        tfmdata.parameters.space_shrink = 0
+      end
+    end
+  end
+end, "cv_widen_space_glyph")
+
+-- (B) Replace inter-word glue nodes with real literal U+0020 space glyph nodes
+-- so pdftotext, pypdf, pdfminer, PyMuPDF & pdfplumber (default x_tolerance=3)
+-- all achieve 0.0% word-count spread and zero word collapses.
+local GLYPH = node.id("glyph")
+local GLUE  = node.id("glue")
+local HLIST = node.id("hlist")
+
+local function has_visible_after(n)
+  while n do
+    if n.id == GLYPH then return true end
+    if n.id == HLIST and n.head then return true end
+    if n.id == GLUE and (n.subtype == 9 or n.subtype == 15) then return false end
+    n = n.next
+  end
+  return false
+end
+
+local function inject_spaces_in_list(head)
+  local n = head
+  local cur_font = nil
+  while n do
+    local nxt = n.next
+    if n.id == GLYPH then
+      cur_font = n.font
+    elseif n.id == HLIST then
+      n.head = inject_spaces_in_list(n.head)
+      if not cur_font then
+        for g in node.traverse_id(GLYPH, n.head) do
+          cur_font = g.font
+          break
+        end
+      end
+    elseif n.id == GLUE and cur_font then
+      if (n.subtype == 0 or n.subtype == 13 or n.subtype == 14) and n.width > 0 and has_visible_after(nxt) then
+        local fdata = font.getfont(cur_font)
+        local em_w = (fdata and fdata.size) or 655360
+        local sp_w = (fdata and fdata.characters and fdata.characters[32] and fdata.characters[32].width) or 0
+        if sp_w > 0 and n.width <= em_w * 1.2 then
+          local g = node.new(GLYPH)
+          g.font = cur_font
+          g.char = 32
+          head = node.insert_before(head, n, g)
+          head = node.remove(head, n)
+          node.free(n)
+        end
+      end
+    end
+    n = nxt
+  end
+  return head
+end
+
+luatexbase.add_to_callback("post_linebreak_filter", function(head)
+  for line in node.traverse_id(HLIST, head) do
+    line.head = inject_spaces_in_list(line.head)
+  end
+  return head
+end, "cv_inject_literal_spaces")
+
+-- (C) Emit a single horizontally-scaled U+0020 space glyph (PDF Tz) spanning
+-- the exact width between left header text and right-aligned date: zero visual
+-- ink, pixel-aligned flush-right dates, and attached single-line reading order.
+function cv_emit_stretched_space()
+  local gap = tex.dimen.cvgapw / 65536.0
+  local fdata = font.getfont(font.current())
+  local glyph_sp = (fdata.characters[32].width or 200000) / 65536.0
+  if gap < glyph_sp then gap = glyph_sp end
+  local eff_gap = gap - 0.25
+  if eff_gap < glyph_sp then eff_gap = glyph_sp end
+  local tz = (eff_gap / glyph_sp) * 100.0
+  local rem = eff_gap - glyph_sp
+  tex.sprint(string.format(
+    "\\pdfextension literal page {%.2f Tz}\\char32\\pdfextension literal page {100 Tz}\\kern %.4fpt",
+    tz, rem
+  ))
+end
+\end{luacode*}
+
+% ------------------------------------------------------------------------------
+% 2. Font Configuration (IBM Plex Sans — TeX Live OpenType, UPM=1000)
+% ------------------------------------------------------------------------------
+\usepackage{fontspec}
+\setmainfont{IBMPlexSans}[
+  Path = /usr/local/texlive/2022/texmf-dist/fonts/opentype/ibm/plex/,
+  Extension = .otf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  Ligatures = ResetAll
+]
+\setsansfont{IBMPlexSans}[
+  Path = /usr/local/texlive/2022/texmf-dist/fonts/opentype/ibm/plex/,
+  Extension = .otf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  Ligatures = ResetAll
+]
+\newfontfamily\cvmediumfont{IBMPlexSans}[
+  Path = /usr/local/texlive/2022/texmf-dist/fonts/opentype/ibm/plex/,
+  Extension = .otf,
+  UprightFont = *-Medium,
+  BoldFont = *-Bold,
+  ItalicFont = *-MediumItalic,
+  Ligatures = ResetAll
+]
+
+% ------------------------------------------------------------------------------
+% 3. Geometry, Palette, Hyperlinks & Zero-Hyphenation Rules
+% ------------------------------------------------------------------------------
+\usepackage{geometry}
+\ifdefined\cvtwopage
+  \geometry{a4paper, left=1.35cm, right=1.35cm, top=1.35cm, bottom=1.45cm, footskip=0.65cm}
+\else
+  \geometry{a4paper, left=1.2cm, right=1.2cm, top=1.2cm, bottom=1.2cm}
+\fi
+
+\usepackage{xcolor}
+\definecolor{accent}{RGB}{15, 44, 89}       % #0F2C59 primary navy
+\definecolor{leadincolor}{RGB}{27, 54, 93}  % #1B365D slate-navy for bullet lead-ins
+\definecolor{muted}{RGB}{82, 94, 110}       % #525E6E secondary dates & captions
+\definecolor{rulecolor}{RGB}{190, 200, 214} % #BEC8D6 hairline section rules
+
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\ifdefined\cvauthor\else
+  \ifdefined\cvlangru
+    \def\cvauthor{Ляра Максим Витальевич}
+  \else
+    \def\cvauthor{Maksim Lyara}
+  \fi
+\fi
+\ifdefined\cvtitle\else
+  \edef\cvtitle{\cvauthor\space - ML / AI Systems Engineer CV}
+\fi
+
+\usepackage[unicode, pdfusetitle]{hyperref}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent,
+  pdfauthor={\cvauthor},
+  pdftitle={\cvtitle}
+}
+
+% Page style: empty on 1-page CVs, clean subtle footer on 2-page EU CV
+\ifdefined\cvtwopage
+  \pagestyle{fancy}
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+  \fancyfoot[C]{%
+    \parbox{\linewidth}{\centering\fontsize{9.0pt}{10.8pt}\selectfont\color{muted}%
+      \cvauthor\kern0.10em\ \textbar\ \kern0.10em Page \thepage\ of \pageref*{LastPage}%
+    }%
+  }
+\else
+  \pagestyle{empty}
+\fi
+
+% Strict ATS text-flow hygiene
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\binoppenalty=10000
+\relpenalty=10000
+\uchyph=0
+\lefthyphenmin=62
+\righthyphenmin=62
+
+% ------------------------------------------------------------------------------
+% 4. Typography Scale & Semantic Macros
+% ------------------------------------------------------------------------------
+% Straight ASCII double quotes (U+0022) & ATS-safe pipe separator (real U+0020 spaces)
+\providecommand{\dq}{}
+\renewcommand{\dq}{\char34{}}
+\newcommand{\sep}{\kern0.06em\ \textbar\ \kern0.06em}
+
+% Mode-aware typography defaults (overridable via \def\cvbodysize / \cvbodylead)
+\ifdefined\cvtwopage
+  \ifdefined\cvbodysize\else\def\cvbodysize{10.2pt}\fi
+  \ifdefined\cvbodylead\else\def\cvbodylead{12.6pt}\fi
+  \newcommand{\skillsfont}{\fontsize{9.6pt}{11.8pt}\selectfont}
+  \newcommand{\cvnamesize}{\fontsize{18.2pt}{21.2pt}\selectfont}
+  \newcommand{\cvsubsize}{\fontsize{10.4pt}{12.4pt}\selectfont}
+  \newcommand{\cvcontactsize}{\fontsize{9.2pt}{11.2pt}\selectfont}
+  \newcommand{\cvsecsize}{\fontsize{10.6pt}{12.4pt}\selectfont}
+  \newcommand{\cvrolesize}{\fontsize{10.3pt}{12.3pt}\selectfont}
+  \newcommand{\cvedusize}{\fontsize{10.2pt}{12.2pt}\selectfont}
+  \def\cvsecbefore{7.5pt}
+  \def\cvsecafter{3.2pt}
+  \def\cvitemsep{3.4pt}
+  \def\cvroleclear{3.4pt}
+  \def\cveduclear{4.2pt}
+\else
+  \ifdefined\cvbodysize\else\def\cvbodysize{9.8pt}\fi
+  \ifdefined\cvbodylead\else\def\cvbodylead{11.7pt}\fi
+  \newcommand{\skillsfont}{\fontsize{9.1pt}{11.0pt}\selectfont}
+  \newcommand{\cvnamesize}{\fontsize{17.2pt}{20.0pt}\selectfont}
+  \newcommand{\cvsubsize}{\fontsize{10.0pt}{11.8pt}\selectfont}
+  \newcommand{\cvcontactsize}{\fontsize{8.9pt}{10.5pt}\selectfont}
+  \newcommand{\cvsecsize}{\fontsize{10.2pt}{11.8pt}\selectfont}
+  \newcommand{\cvrolesize}{\fontsize{9.95pt}{11.7pt}\selectfont}
+  \newcommand{\cvedusize}{\fontsize{9.85pt}{11.5pt}\selectfont}
+  \def\cvsecbefore{6.0pt}
+  \def\cvsecafter{2.6pt}
+  \def\cvitemsep{2.8pt}
+  \def\cvroleclear{3.0pt}
+  \def\cveduclear{4.0pt}
+\fi
+
+\newcommand{\bodyfont}{\fontsize{\cvbodysize}{\cvbodylead}\selectfont}
+
+% Executive bullet lead-in: IBM Plex Sans Medium in deep slate-navy (#1B365D)
+% Distinct from black Regular prose without competing against \textbf{} metrics.
+\newcommand{\leadin}[1]{{\cvmediumfont\color{leadincolor}#1}}
+
+% Optional muted stack subline (rarely needed when stack is integrated inline)
+\newcommand{\tech}[1]{%
+  \par\nopagebreak\vspace{0.8pt}%
+  {\fontsize{8.9pt}{10.4pt}\selectfont\color{muted}%
+    \ifdefined\cvlangru\textbf{Стек:}\else\textbf{Stack:}\fi\ #1}%
+}
+
+% Header block helper
+\newcommand{\cvheader}[3]{%
+  \begin{center}
+    {\cvnamesize\textbf{#1}}\\[2.6pt]
+    {\cvsubsize\textbf{\color{accent}#2}}\\[3.0pt]
+    {\cvcontactsize #3}
+  \end{center}
+  \vspace{-3.2pt}%
+}
+
+% Section heading with crisp hairline underline rule
+\titleformat{\section}
+  {\cvsecsize\bfseries\color{accent}}
+  {}{0em}{\MakeUppercase}[\vspace{-2.3pt}{\color{rulecolor}\titlerule[0.65pt]}]
+\titlespacing*{\section}{0pt}{\cvsecbefore}{\cvsecafter}
+
+% Non-detaching right-aligned header line (visual flush-right + exact reading order)
+\newdimen\cvleftw
+\newdimen\cvrightw
+\newdimen\cvgapw
+\newdimen\cvspw
+\newcommand{\cvrightline}[2]{%
+  \setbox0=\hbox{#1}\cvleftw=\wd0%
+  \setbox0=\hbox{#2}\cvrightw=\wd0%
+  \setbox0=\hbox{ }\cvspw=\wd0%
+  \cvgapw=\dimexpr\linewidth-\cvleftw-\cvrightw\relax%
+  \ifdim\cvgapw<\cvspw \cvgapw=\cvspw\fi%
+  \noindent\mbox{#1}\directlua{cv_emit_stretched_space()}\mbox{#2}\par%
+}
+
+% Role & Education headers (vertical clearance ensures pdftotext never merges header with body)
+\newcommand{\roleheader}[3]{%
+  {\cvrolesize
+    \cvrightline{\textbf{#1}\sep\textbf{\color{accent}#2}}{\textbf{\color{muted}#3}}%
+  }\vspace{\cvroleclear}%
+}
+\newcommand{\eduheader}[3]{%
+  {\cvedusize
+    \cvrightline{\textbf{#1}\sep #2}{\textbf{\color{muted}#3}}%
+  }\vspace{\cveduclear}%
+}
+
+% Native Unicode bullet from IBM Plex Sans (ZERO legacy CMSY5 Type 1C font)
+\setlist[itemize]{
+  leftmargin=1.15em,
+  label={\color{accent}\textbullet},
+  itemsep=\cvitemsep,
+  topsep=0.3pt,
+  parsep=0pt,
+  partopsep=0pt
+}
