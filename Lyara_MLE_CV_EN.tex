@@ -29,32 +29,32 @@
 
 \roleheader{ML / AI Systems Engineer (Full-time)}{JSC Akrikhin}{Mar 2025 - Present}
 \begin{itemize}
-  \item \leadin{Production AI Agents \& Reliability:} Deployed \textbf{13 domain AI agents} (FastAPI, LangGraph) for visually verified PPTX/PDF deck generation, CRM analytics, and operational workflows. Built pre-first-token LLM failover, \textbf{10-15s} fallback (vs. 5-min hangs), PII redaction \& data-privacy compliance, prefix caching, \textbf{7 isolated read-only ClickHouse domains}, LLM-as-a-Judge, and Kafka CDC.
-  \item \leadin{Hybrid RAG \& Text-to-SQL:} Built hybrid retrieval (Qdrant, BM25, Cross-Encoder) and AST-validated Text-to-SQL (sqlglot) across \textasciitilde{}2,600 manufacturing SOP versions (225k chunks), 625 scanned policies (Docling, OCR), and quality marts, reaching \textbf{98.5\% QA accuracy} and cutting filtered search from 40-60s timeouts to \textbf{0.12s}.
+  \item \leadin{Production AI Agents \& Reliability:} Deployed \textbf{13 domain AI agents} (FastAPI, LangGraph) for visually verified PPTX/PDF deck generation, two-step action-verified dispatch, and CRM analytics. Built pre-first-token LLM failover, \textbf{10-15s} fallback (vs. 5-min hangs), PII redaction \& data-privacy compliance, prefix caching, \textbf{7 isolated read-only ClickHouse domains}, LLM-as-a-Judge, and Kafka CDC.
+  \item \leadin{Hybrid RAG \& Text-to-SQL:} Built hybrid retrieval (Qdrant, BM25, Cross-Encoder) and AST-validated Text-to-SQL (sqlglot) across \textasciitilde{}2,600 manufacturing SOP versions (225k chunks), 625 scanned policies (Docling, OCR), and quality marts - reached \textbf{98.5\% QA accuracy} and cut filtered search from 40-60s timeouts to \textbf{0.12s}.
   \item \leadin{Safety Stock Optimization:} Deployed a monthly inventory engine across 195 SKUs (10 cycles: python-mip/CBC, calibrated CatBoost, SHAP/Waterfall). Cut \textbf{stockout incidents by 24\%} (5.9\% vs. 7.7\%) at \textbf{-15\% inventory value} across 2,081 backtest decisions (\href{https://globalcio.ru/projectoftheyear/list/62050/}{Industry Award: Global CIO Project of the Year 2026}).
-  \item \leadin{Retail Price Intelligence:} Built daily price ingestion from scratch across 75 cities and 58 pharmacy chains (direct APIs, Playwright, ClickHouse marts for 3 AI agents), resolving 200+ merged dosage SKUs and filtering price anomalies. Selector-break LLM fallback maintained \textbf{97.8\% time-series completeness}.
+  \item \leadin{Retail Price Intelligence:} Built daily price ingestion from scratch across 75 cities and 58 pharmacy chains (direct APIs, Playwright, ClickHouse marts for 3 AI agents) and normalized 200+ merged dosage SKUs. Selector-break LLM fallback maintained \textbf{97.8\% time-series completeness}.
 \end{itemize}
 
 \vspace{9.0pt}
 \roleheader{ML Engineer (Full-time)}{Mars L.L.C.}{Dec 2023 - Dec 2024}
 \begin{itemize}
-  \item \leadin{KPI Forecasting \& B2B Retention:} Built an internal forecasting and target-setting service (CatBoost, Streamlit) across 6 commercial KPIs for field teams, replacing manual Excel planning. Deployed a geospatial and transactional B2B churn model (SHAP), \textbf{cutting active outlet churn by 7\%}.
-  \item \leadin{Shelf Vision \& Catalog NLP:} Fine-tuned an EfficientNet-B3 detector (PyTorch, Albumentations) on field audits for display compliance and spoofed photo detection (F1 = 0.92, \textbf{+20\% display compliance}). Deployed a BERT model extracting structured product attributes from raw catalog titles.
+  \item \leadin{KPI Forecasting \& B2B Retention:} Built a time-series forecasting and monthly target-setting web service (CatBoost, Streamlit) across 6 commercial KPIs for field sales teams. Deployed a geospatial and transactional B2B churn model (SHAP) that \textbf{cut active outlet churn by 7\%}.
+  \item \leadin{Shelf Vision \& Catalog NLP:} Fine-tuned an EfficientNet-B3 detector (PyTorch, Albumentations) on field audits for display compliance and spoofed photo detection (F1 = 0.92, \textbf{+20\% display compliance}). Deployed a fine-tuned BERT model for structured attribute extraction from raw catalog titles.
 \end{itemize}
 
 % ==================== PROJECTS ====================
 \section{Selected Projects \& R\&D}
 \begin{itemize}
-  \item \leadin{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (Open-Source):} Timestamped semantic video search engine (FastAPI, Qdrant) indexing speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP). Query-modality routing and late score fusion lifted \textbf{Hit@1 from 66\% to 90\%} vs. ASR baseline (Hit@3 = 96\%).
+  \item \leadin{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (Open-Source):} Timestamped semantic video search engine (FastAPI, Qdrant) across speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP). Query-modality routing and late score fusion lifted \textbf{Hit@1 from 66\% to 90\%} vs. ASR baseline (Hit@3 = 96\%).
   \item \leadin{Local LLM Speculative Decoding (MLX):} Built 3-phase self-distillation (Top-64 KL) of a 60M MTP draft head (512 frozen MoE experts, 4/8-bit quantization, holdout validation gate: \textbf{+21\% end-to-end tok/s} at \textasciitilde{}60k context, D1 acceptance 60.5\% -> 73.6\%). Patched hybrid linear-attention (GDN) prefix-cache and SSD offload (-31~GB RAM).
 \end{itemize}
 
 % ==================== EDUCATION ====================
 \section{Education}
 \eduheader{ITMO University}{M.Sc. in Artificial Intelligence \& Behavioral Economics}{2026 - 2028}
-Merit Portfolio Winner. Research: agent-based and econometric modeling of regulated media markets.\par\vspace{9.0pt}
+Merit Portfolio Winner. Research: \dq{}Agent-Based Modeling of Media Production Structure Tracking Consumer Public Opinion Dynamics under Regulatory Interventions\dq{} (\href{https://github.com/maxlyara1/motion-picture-abm}{repo}, \href{https://maxlyara1.github.io/motion-picture-abm/}{interactive schema}).\par\vspace{9.0pt}
 \eduheader{RANEPA}{B.Sc. in Digital Economics}{2022 - 2026}
-GPA: 4.33/5.0. 3rd Place, RedLab Industrial Hackathon on Time-Series Anomaly Detection.
+3rd Place Winner, RedLab Industrial Hackathon on Time-Series Anomaly Detection.
 
 % ==================== SKILLS ====================
 \section{Technical Skills}
