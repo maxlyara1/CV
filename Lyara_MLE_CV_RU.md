@@ -1,6 +1,6 @@
 # Ляра Максим Витальевич
 
-ML / AI Systems Engineer | 3 года опыта в продакшене: мультиагентные LLM-системы, гибридный RAG, прогнозирование и оптимизация
+ML / AI Systems Engineer | 3 года в продакшене: промышленные AI-агенты, мультимодальный RAG, прогнозирование и оптимизация
 
 Москва | [Telegram: @maxlyara1](https://t.me/maxlyara1) | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com) | +7 (911) 960-08-66 | [LinkedIn](https://www.linkedin.com/in/maksim-lyara-4b6441319/) | [github.com/maxlyara1](https://github.com/maxlyara1)
 
@@ -8,20 +8,21 @@ ML / AI Systems Engineer | 3 года опыта в продакшене: мул
 
 ### ML / AI Systems Engineer | АО "Акрихин" | Март 2025 - настоящее время
 
-- *Корпоративные AI-агенты (152-ФЗ):* Вывел в прод **13 профильных AI-агентов** (FastAPI, LangGraph, MCP): генерация и правка презентаций PPTX/PDF по данным продаж с визуальной проверкой слайдов, двухшаговые сценарии с верификацией действий, CRM-ассистент. Построил контур контроля и безопасности: автоматическая оценка качества (**LLM-as-a-Judge**), аналитика через Kafka CDC в ClickHouse, кэширование префикса промптов, маскирование PII (152-ФЗ) и read-only изоляция доступов к БД.
-- *Гибридный RAG и Text-to-SQL:* Построил поиск (Qdrant, BM25, Cross-Encoder) и AST-валидированный Text-to-SQL (sqlglot) по ~2 600 версиям производственных регламентов (225 тыс. фрагментов), 625 внутренним документам с OCR (Docling) и витринам отклонений: точность **98.5%**, фильтрованный поиск ускорен с 40-60 с до **0.12 с**.
-- *Оптимизация страховых запасов:* Внедрил систему ежемесячного расчета нормативов по 195 препаратам (10 циклов: целочисленная оптимизация python-mip/CBC, калиброванный CatBoost и SHAP). На годовом ретротесте (2 081 решение) снизил **случаи дефектуры на 24%** (5.9% vs 7.7%) при **-15% стоимости запасов** ([Global CIO "Проект года 2026"](https://globalcio.ru/projectoftheyear/list/62050/)).
-- *Мониторинг розничных цен:* С нуля построил ежедневный сбор цен в 75 городах (58 аптечных сетей: прямые API, Playwright, витрины ClickHouse для 3 AI-агентов) и нормализовал 200+ склеенных дозировок и фасовок. Резервный LLM-парсинг строго при смене верстки обеспечил **полноту рядов 97.8%**.
+- *Мультимодальные презентации и CRM-ассистент:* Вывел в прод **13 профильных AI-агентов** (FastAPI, LangGraph, MCP): агент сборки и прямой правки презентаций PPTX/PDF/HTML по живым продажам из ClickHouse с VLM-самоаудитом слайдов (готовые презентации без ручных правок шли на корпоративные вебинары и обучение) и встроенный в полевую CRM помощник по 366 инструкциям препаратов (**0.92 recall@8**), аналитике визитов и выгрузке отчетов.
+- *AI-система завода и качества (4 агента):* Построил гибридный поиск (Qdrant, BM25, Cross-Encoder) и AST Text-to-SQL (sqlglot) по ~2 600 версиям регламентов (225 тыс. фрагментов), 625 сканам документов (Docling, EasyOCR) и витринам отклонений: точность **98.5%** на контрольной выборке, фильтрованный поиск ускорен с 40-60 с до **0.12 с**.
+- *Эффект AI-платформы и бенчмарки моделей:* Запустил real-time аналитику экономии времени сотрудников от AI-платформы (Kafka CDC, ClickHouse, DataLens, еженедельные LLM-автоинсайты, мониторинг **LLM-as-a-Judge**) и провел воспроизводимые бенчмарки **5 корпоративных LLM** на базе регламентов и **9 моделей ASR** (GigaAM-v3).
+- *Оптимизация страховых запасов:* Запустил автономный ежемесячный расчет нормативов по 195 препаратам в Airflow (10 циклов: python-mip/CBC, калиброванный CatBoost, SHAP-объяснимость), защитил методологию перед CFO под регулярное планирование 2027 года: **-24% случаев дефектуры** (5.9% vs 7.7%) при **-15% стоимости запасов** на 2 081 решении ([Global CIO "Проект года 2026"](https://globalcio.ru/projectoftheyear/list/62050/)).
+- *Ценовая аналитика фармрозницы:* С нуля построил ежедневный сбор цен в 75 городах с охватом 58 аптечных сетей (прямые API и Playwright, нормализация 200+ дозировок, полнота **97.8%**), автоматические сводки по 20 площадкам и витрины ClickHouse для 3 AI-агентов.
 
 ### ML Engineer | Mars L.L.C. | Декабрь 2023 - Декабрь 2024
 
-- *Прогнозирование KPI и удержание B2B:* Разработал веб-сервис (CatBoost, Streamlit) прогнозирования временных рядов и расчета планов по 6 коммерческим KPI для полевых команд. Внедрил модель оттока розничных B2B-точек по геоданным и заказам (SHAP) и **снизил отток активной базы на 7%**.
-- *Компьютерное зрение и NLP-каталог:* Дообучил детектор соблюдения выкладки и поддельных полевых фотоотчетов (PyTorch, EfficientNet-B3: F1 = 0.92, **+20% к соблюдению стандартов**). Внедрил модель BERT для извлечения структурированных атрибутов товаров из сырых наименований каталога.
+- *Прогнозирование KPI и удержание B2B:* Разработал веб-сервис (CatBoost, Streamlit) прогноза рядов и планов по 6 коммерческим KPI полевых команд. Внедрил модель оттока B2B-точек по геоданным и заказам (SHAP) и **снизил отток активной базы на 7%**.
+- *Компьютерное зрение и NLP-каталог:* Дообучил детектор выкладки и поддельных фотоотчетов (PyTorch, EfficientNet-B3: F1 = 0.92, **+20% соблюдения стандартов**). Внедрил BERT для извлечения атрибутов товаров из сырых названий каталога.
 
 ## Проекты и исследования (R&D)
 
 - *[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) (открытый код):* Движок смыслового поиска видеосцен с таймкодами (FastAPI, Qdrant) по речи (Whisper Turbo), тексту в кадре (EasyOCR) и описаниям кадров (BLIP). Маршрутизация модальностей и late fusion повысили **Hit@1 с 66% до 90%** к ASR-бейзлайну (Hit@3 = 96%).
-- *Хирургическая сборка мультимодальной LLM (Qwen4-35B-A3B, MLX):* Склеил единую MoE-модель из **4 open-weights моделей** на уровне тензоров: оставил стоковые Vision и lm_head нетронутыми, перенес целевые слои внимания и экспертов, объединил LoRA в BF16 без двойного квантования и привил откалиброванную MTP-голову. Отбор **10+ кандидатов** по A/B (код, tool-вызовы, Vision) и патчи MLX-движка (GPU-маска логитов, антизацикливание только в рассуждении) сохранили Vision и код, убрали CJK-утечки и ускорили декод на **+15-31%** (до **145 tok/s**).
+- *Хирургическая сборка LLM (Qwen4-35B-A3B, MLX):* Склеил MoE-модель из **4 open-weights моделей** без двойного квантования: сохранил стоковые Vision и lm_head, перенес слои внимания и экспертов, объединил LoRA в BF16 и привил on-policy MTP-голову. A/B-отбор 10+ сборок и патчи MLX (GPU-маска логитов, антизацикливание только в рассуждении) убрали CJK-утечки и ускорили декод на **+15-31%** (до **145 tok/s**).
 
 ## Образование
 
@@ -32,6 +33,6 @@ ML / AI Systems Engineer | 3 года опыта в продакшене: мул
 
 ## Навыки
 
-- **LLM и AI-агенты:** Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL (sqlglot), Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, EasyOCR, MLX, Qwen, DeepSeek, YandexGPT
+- **LLM и AI-агенты:** Large Language Models (LLM), VLM, Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL (sqlglot), Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, EasyOCR, GigaAM, MLX, Qwen, DeepSeek, YandexGPT
 - **Machine Learning и оптимизация:** Python, Machine Learning, Deep Learning, Natural Language Processing (NLP), PyTorch, CatBoost, LightGBM, scikit-learn, pandas, NumPy, Forecasting, Time Series, Optimization (python-mip / CBC), Optuna, SHAP, Computer Vision (YOLO, DINOv2)
-- **Инфраструктура, MLOps и языки:** SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git | Русский (родной), Английский (B2)
+- **Инфраструктура, MLOps и языки:** SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), DataLens, MinIO, Playwright, Docker, Linux, Git | Русский (родной), Английский (B2)

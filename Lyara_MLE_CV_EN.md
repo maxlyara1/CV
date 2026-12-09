@@ -1,6 +1,6 @@
 # Maksim Lyara
 
-ML / AI Systems Engineer | 3 Years Full-Time Production Experience: Multi-Agent LLMs, Hybrid RAG & Applied ML
+ML / AI Systems Engineer | 3 Years Full-Time Production Experience: Enterprise AI Agents, Multimodal RAG & Applied ML
 
 Moscow (Open to Relocation) | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com) | +7 (911) 960-08-66 | [LinkedIn](https://www.linkedin.com/in/maksim-lyara-4b6441319/) | [github.com/maxlyara1](https://github.com/maxlyara1)
 
@@ -8,10 +8,11 @@ Moscow (Open to Relocation) | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com
 
 ### ML / AI Systems Engineer (Full-time) | JSC Akrikhin | Mar 2025 - Present
 
-- *Production AI Agents:* Deployed **13 domain AI agents** (FastAPI, LangGraph, MCP) for visually verified PPTX/PDF sales-deck generation and editing, two-step action-verified workflows, and a field CRM copilot. Built the evaluation and compliance layer: automated **LLM-as-a-Judge** QA, Kafka CDC telemetry into ClickHouse, prompt prefix caching, PII redaction, and per-domain read-only DB isolation.
-- *Hybrid RAG & Text-to-SQL:* Built hybrid retrieval (Qdrant, BM25, Cross-Encoder) and AST-validated Text-to-SQL (sqlglot) across ~2,600 manufacturing SOP versions (225k chunks), 625 scanned policies (Docling, OCR), and quality marts - reached **98.5% QA accuracy** and cut filtered search from 40-60s timeouts to **0.12s**.
-- *Safety Stock Optimization:* Deployed a monthly inventory engine across 195 SKUs (10 cycles: python-mip/CBC, calibrated CatBoost, SHAP). Cut **stockout incidents by 24%** (5.9% vs. 7.7%) at **-15% inventory value** across 2,081 backtest decisions ([Industry Award: Global CIO Project of the Year 2026](https://globalcio.ru/projectoftheyear/list/62050/)).
-- *Retail Price Intelligence:* Built daily price ingestion from scratch across 75 cities and 58 pharmacy chains (direct APIs, Playwright, ClickHouse marts for 3 AI agents) and normalized 200+ merged dosage SKUs. Layout-break LLM fallback maintained **97.8% time-series completeness**.
+- *Multimodal Decks & CRM Assistant:* Shipped **13 domain AI agents** (FastAPI, LangGraph, MCP): an agent that builds and directly edits PPTX/PDF/HTML decks on live ClickHouse sales data with VLM slide self-audit (used unedited at company-wide webinars and training) and an in-CRM assistant for field teams over 366 drug instructions (**0.92 recall@8**) and visit analytics.
+- *Manufacturing & Quality AI Suite (4 Agents):* Built hybrid search (Qdrant, BM25, Cross-Encoder) and AST Text-to-SQL (sqlglot) across ~2,600 SOP versions (225k chunks), 625 scanned policies (Docling, EasyOCR), and quality marts: **98.5% accuracy**, search latency cut from 40-60s to **0.12s**.
+- *AI Platform Impact & Benchmarks:* Built real-time employee time-savings and adoption telemetry (Kafka CDC, ClickHouse, weekly LLM executive insights, **LLM-as-a-Judge** QA) and benchmarked **5 enterprise LLMs** on the SOP corpus and **9 ASR models**.
+- *Safety Stock Optimization:* Automated monthly norm calculation across 195 SKUs in Airflow (10 cycles: python-mip/CBC, calibrated CatBoost, SHAP explainability), defended to the CFO for regular 2027 supply planning: **-24% stockout incidents** (5.9% vs. 7.7%) at **-15% inventory value** across 2,081 decisions ([Global CIO Project of the Year 2026](https://globalcio.ru/projectoftheyear/list/62050/)).
+- *Retail Price Intelligence:* Built daily price tracking from scratch across 75 cities and 58 pharmacy chains (direct APIs, Playwright, 200+ normalized dosages, **97.8% completeness**), automated 20-source daily digests, and ClickHouse marts for 3 AI agents.
 
 ### ML Engineer (Full-time) | Mars L.L.C. | Dec 2023 - Dec 2024
 
@@ -21,7 +22,7 @@ Moscow (Open to Relocation) | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com
 ## Selected Projects & R&D
 
 - *[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) (Open-Source):* Timestamped semantic video search engine (FastAPI, Qdrant) across speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP). Query-modality routing and late score fusion lifted **Hit@1 from 66% to 90%** vs. ASR baseline (Hit@3 = 96%).
-- *Surgical Multi-Model LLM Assembly (Qwen4-35B-A3B, MLX):* Merged **4 open-weights models** at the tensor level into one unified MoE build: kept stock Vision and lm_head byte-identical, transplanted target attention and expert layers, merged LoRA in BF16 without double quantization, and grafted an on-policy MTP draft head. A/B gating across **10+ candidates** (code, tool use, Vision) plus MLX engine patches (GPU logit mask, reasoning-only loop breaker) preserved Vision and code quality, eliminated CJK leaks, and accelerated decode by **+15-31%** (up to **145 tok/s**).
+- *Surgical LLM Assembly (Qwen4-35B-A3B, MLX):* Merged **4 open-weights models** without double quantization: kept stock Vision and lm_head intact, transplanted target attention and expert layers, merged LoRA in BF16, and grafted an on-policy MTP draft head. A/B gating across 10+ builds and MLX patches (GPU logit mask, reasoning-only loop breaker) eliminated CJK leaks and accelerated decode by **+15-31%** (up to **145 tok/s**).
 
 ## Education
 
@@ -32,6 +33,6 @@ Moscow (Open to Relocation) | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com
 
 ## Technical Skills
 
-- **LLM & AI Agents:** Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, MLX, Qwen, DeepSeek
+- **LLM & AI Agents:** Large Language Models (LLM), VLM, Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, MLX, Qwen, DeepSeek
 - **Machine Learning & Optimization:** Python, Machine Learning, Deep Learning, Natural Language Processing (NLP), PyTorch, CatBoost, LightGBM, scikit-learn, pandas, NumPy, Forecasting, Time Series, Optimization (python-mip/CBC), Calibration, Optuna, SHAP, Computer Vision (YOLO, DINOv2)
 - **Data, MLOps & Languages:** SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git | English (B2), Russian (Native)

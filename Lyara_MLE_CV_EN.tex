@@ -1,16 +1,16 @@
 \def\cvauthor{Maksim Lyara}
 \def\cvtitle{Maksim Lyara - ML / AI Systems Engineer CV}
-\def\cvbodysize{10.0pt}
-\def\cvbodylead{12.6pt}
+\def\cvbodysize{9.8pt}
+\def\cvbodylead{12.5pt}
 \input{cv_common.tex}
 
-% Balanced executive 1-page vertical rhythm (keeps 1.2cm margins & 10.0pt body)
-\titlespacing*{\section}{0pt}{10.5pt}{3.8pt}
+% Balanced executive 1-page vertical rhythm (keeps 1.2cm margins & 9.8pt body)
+\titlespacing*{\section}{0pt}{10.0pt}{3.6pt}
 \setlist[itemize]{
   leftmargin=1.15em,
   label={\color{accent}\textbullet},
-  itemsep=4.4pt,
-  topsep=1.2pt,
+  itemsep=4.0pt,
+  topsep=1.0pt,
   parsep=0pt,
   partopsep=0pt
 }
@@ -20,22 +20,23 @@
 
 % ==================== HEADER ====================
 \cvheader{Maksim Lyara}%
-  {ML / AI Systems Engineer\sep 3 Years Full-Time Production Experience:\\Multi-Agent LLMs, Hybrid RAG \& Applied ML}%
+  {ML / AI Systems Engineer\sep 3 Years Full-Time Production Experience:\\Enterprise AI Agents, Multimodal RAG \& Applied ML}%
   {Moscow (Open to Relocation)\sep\href{mailto:maks.lyara@gmail.com}{maks.lyara@gmail.com}\sep\href{tel:+79119600866}{+7 (911) 960-08-66}\sep\href{https://www.linkedin.com/in/maksim-lyara-4b6441319/}{LinkedIn}\sep\href{https://github.com/maxlyara1}{github.com/maxlyara1}}
-\vspace{2.5pt}
+\vspace{1.0pt}
 
 % ==================== EXPERIENCE ====================
 \section{Work Experience}
 
 \roleheader{ML / AI Systems Engineer (Full-time)}{JSC Akrikhin}{Mar 2025 - Present}
 \begin{itemize}
-  \item \leadin{Production AI Agents:} Deployed \textbf{13 domain AI agents} (FastAPI, LangGraph, MCP) for visually verified PPTX/PDF sales-deck generation and editing, two-step action-verified workflows, and a field CRM copilot. Built the evaluation and compliance layer: automated \textbf{LLM-as-a-Judge} QA, Kafka CDC telemetry into ClickHouse, prompt prefix caching, PII redaction, and per-domain read-only DB isolation.
-  \item \leadin{Hybrid RAG \& Text-to-SQL:} Built hybrid retrieval (Qdrant, BM25, Cross-Encoder) and AST-validated Text-to-SQL (sqlglot) across \textasciitilde{}2,600 manufacturing SOP versions (225k chunks), 625 scanned policies (Docling, OCR), and quality marts - reached \textbf{98.5\% QA accuracy} and cut filtered search from 40-60s timeouts to \textbf{0.12s}.
-  \item \leadin{Safety Stock Optimization:} Deployed a monthly inventory engine across 195 SKUs (10 cycles: python-mip/CBC, calibrated CatBoost, SHAP). Cut \textbf{stockout incidents by 24\%} (5.9\% vs. 7.7\%) at \textbf{-15\% inventory value} across 2,081 backtest decisions (\href{https://globalcio.ru/projectoftheyear/list/62050/}{Industry Award: Global CIO Project of the Year 2026}).
-  \item \leadin{Retail Price Intelligence:} Built daily price ingestion from scratch across 75 cities and 58 pharmacy chains (direct APIs, Playwright, ClickHouse marts for 3 AI agents) and normalized 200+ merged dosage SKUs. Layout-break LLM fallback maintained \textbf{97.8\% time-series completeness}.
+  \item \leadin{Multimodal Decks \& CRM Assistant:} Shipped \textbf{13 domain AI agents} (FastAPI, LangGraph, MCP): an agent that builds and directly edits PPTX/PDF/HTML decks on live ClickHouse sales data with VLM slide self-audit (used unedited at company-wide webinars and training) and an in-CRM assistant for field teams over 366 drug instructions (\textbf{0.92 recall@8}) and visit analytics.
+  \item \leadin{Manufacturing \& Quality AI Suite (4 Agents):} Built hybrid search (Qdrant, BM25, Cross-Encoder) and AST Text-to-SQL (sqlglot) across \textasciitilde{}2,600 SOP versions (225k chunks), 625 scanned policies (Docling, EasyOCR), and quality marts: \textbf{98.5\% accuracy}, search latency cut from 40-60s to \textbf{0.12s}.
+  \item \leadin{AI Platform Impact \& Benchmarks:} Built real-time employee time-savings and adoption telemetry (Kafka CDC, ClickHouse, weekly LLM executive insights, \textbf{LLM-as-a-Judge} QA) and benchmarked \textbf{5 enterprise LLMs} on the SOP corpus and \textbf{9 ASR models}.
+  \item \leadin{Safety Stock Optimization:} Automated monthly norm calculation across 195 SKUs in Airflow (10 cycles: python-mip/CBC, calibrated CatBoost, SHAP explainability), defended to the CFO for regular 2027 supply planning: \textbf{-24\% stockout incidents} (5.9\% vs. 7.7\%) at \textbf{-15\% inventory value} across 2,081 decisions (\href{https://globalcio.ru/projectoftheyear/list/62050/}{Global~CIO~Project~of~the~Year~2026}).
+  \item \leadin{Retail Price Intelligence:} Built daily price tracking from scratch across 75 cities and 58 pharmacy chains (direct APIs, Playwright, 200+ normalized dosages, \textbf{97.8\% completeness}), automated 20-source daily digests, and ClickHouse marts for 3 AI agents.
 \end{itemize}
 
-\vspace{9.0pt}
+\vspace{7.5pt}
 \roleheader{ML Engineer (Full-time)}{Mars L.L.C.}{Dec 2023 - Dec 2024}
 \begin{itemize}
   \item \leadin{KPI Forecasting \& B2B Retention:} Built a time-series forecasting and monthly target-setting web service (CatBoost, Streamlit) across 6 commercial KPIs for field sales teams. Deployed a geospatial and transactional B2B churn model (SHAP) that \textbf{cut active outlet churn by 7\%}.
@@ -46,21 +47,21 @@
 \section{Selected Projects \& R\&D}
 \begin{itemize}
   \item \leadin{\href{https://github.com/maxlyara1/multimodal-video-search}{Multimodal Video-RAG} (Open-Source):} Timestamped semantic video search engine (FastAPI, Qdrant) across speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP). Query-modality routing and late score fusion lifted \textbf{Hit@1 from 66\% to 90\%} vs. ASR baseline (Hit@3 = 96\%).
-  \item \leadin{Surgical Multi-Model LLM Assembly (Qwen4-35B-A3B, MLX):} Merged \textbf{4 open-weights models} at the tensor level into one unified MoE build: kept stock Vision and lm\_head byte-identical, transplanted target attention and expert layers, merged LoRA in BF16 without double quantization, and grafted an on-policy MTP draft head. A/B gating across \textbf{10+ candidates} (code, tool use, Vision) plus MLX engine patches (GPU logit mask, reasoning-only loop breaker) preserved Vision and code quality, eliminated CJK leaks, and accelerated decode by \textbf{+15-31\%} (up~to~\textbf{145~tok/s}).
+  \item \leadin{Surgical LLM Assembly (Qwen4-35B-A3B, MLX):} Merged \textbf{4 open-weights models} without double quantization: kept stock Vision and lm\_head intact, transplanted target attention and expert layers, merged LoRA in BF16, and grafted an on-policy MTP draft head. A/B gating across 10+ builds and MLX patches (GPU logit mask, reasoning-only loop breaker) eliminated CJK leaks and accelerated decode by \textbf{+15-31\%} (up~to~\textbf{145~tok/s}).
 \end{itemize}
 
 % ==================== EDUCATION ====================
 \section{Education}
 \eduheader{ITMO University}{M.Sc. in Artificial Intelligence \& Behavioral Economics}{2026 - 2028}
-Merit Portfolio Winner. Research: \dq{}Agent-Based Modeling of Media Production Structure Tracking Consumer Public Opinion Dynamics under Regulatory Interventions\dq{} (\href{https://github.com/maxlyara1/motion-picture-abm}{repo}, \href{https://maxlyara1.github.io/motion-picture-abm/}{interactive schema}).\par\vspace{9.0pt}
+Merit Portfolio Winner. Research: \dq{}Agent-Based Modeling of Media Production Structure Tracking Consumer Public Opinion Dynamics under Regulatory Interventions\dq{} (\href{https://github.com/maxlyara1/motion-picture-abm}{repo}, \href{https://maxlyara1.github.io/motion-picture-abm/}{interactive schema}).\par\vspace{8.0pt}
 \eduheader{RANEPA}{B.Sc. in Digital Economics}{2022 - 2026}
 3rd Place Winner, RedLab Industrial Hackathon on Time-Series Anomaly Detection (\href{https://drive.google.com/file/d/1aoDwQMpTtRCQLA630KmNaOZqvKnuw1dM/view?usp=sharing}{certificate}).
 
 % ==================== SKILLS ====================
 \section{Technical Skills}
-{\skillsfont\fontsize{9.4pt}{11.8pt}\selectfont
-\begin{itemize}[itemsep=3.4pt, topsep=0.8pt]
-  \item \textbf{LLM \& AI Agents:} Large Language Models (LLM), Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, MLX, Qwen, DeepSeek
+{\skillsfont\fontsize{9.4pt}{11.6pt}\selectfont
+\begin{itemize}[itemsep=3.0pt, topsep=0.7pt]
+  \item \textbf{LLM \& AI Agents:} Large Language Models (LLM), VLM, Retrieval-Augmented Generation (RAG), AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL, Evaluation (LLM-as-a-Judge), Speculative Decoding, Quantization, PII, Docling, MLX, Qwen, DeepSeek
   \item \textbf{Machine Learning \& Optimization:} Python, Machine Learning, Deep Learning, Natural Language Processing (NLP), PyTorch, CatBoost, LightGBM, scikit-learn, pandas, NumPy, Forecasting, Time Series, Optimization (python-mip/CBC), Calibration, Optuna, SHAP, Computer Vision (YOLO, DINOv2)
   \item \textbf{Data, MLOps \& Languages:} SQL, FastAPI, REST API, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, DuckDB, Kafka (CDC), MinIO, Playwright, Docker, Linux, Git\sep English (B2), Russian (Native)
 \end{itemize}
