@@ -1,6 +1,6 @@
 # Maksim Lyara
 
-ML / AI Systems Engineer | Production AI Agents, Hybrid & Multimodal RAG & Applied ML
+ML / AI Systems Engineer | 3 Years in Production ML: Enterprise AI Agents, Hybrid & Multimodal RAG & Applied ML
 
 Remote (Worldwide) / Moscow | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com) | +7 (911) 960-08-66 | [LinkedIn](https://www.linkedin.com/in/maksim-lyara-4b6441319/) | [github.com/maxlyara1](https://github.com/maxlyara1)
 
@@ -14,9 +14,9 @@ Remote (Worldwide) / Moscow | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com
 - *Safety Stock Optimization:* Automated monthly safety-stock target optimization across 195 SKUs in Airflow (hindsight MIP labeling via python-mip/CBC, Temperature-calibrated CatBoost on 118 point-in-time features, expected-cost Policy Layer, SHAP), cutting planned stock norms by **13%** across 10 cycles and defending the methodology to the CFO for 2027 planning. On a 12-month rolling backtest (2,081 decisions): **-24% stockout incidents** (5.9% vs. 7.7%) at **-15% inventory value** ([Global CIO Project of the Year 2026](https://globalcio.ru/projectoftheyear/list/62050/)).
 - *Retail Price Intelligence:* Built daily price tracking from scratch across 75 cities covering 58 pharmacy chains via direct APIs and aggregators (self-healing HTML parsing with LLM fallback on layout drift at **3x** lower token cost than pure LLM scraping, 200+ normalized dosages, **~98%** SKU time-series completeness), 20-source digests, and ClickHouse marts for AI agents.
 
-### ML Engineer | Mars L.L.C. | Dec 2023 - Dec 2024
+### ML Engineer | Mars L.L.C. | Nov 2023 - Dec 2024
 
-- *KPI Forecasting & B2B Retention:* Built a forecasting and monthly target-setting web service (CatBoost, Streamlit) from scratch across 6 commercial KPIs for field sales teams. Contributed to a geospatial and transactional B2B churn model (SHAP) that cut active outlet churn by **7%**.
+- *KPI Forecasting & B2B Retention:* Built a forecasting and monthly target-setting web service (CatBoost, Streamlit) from scratch across 6 commercial KPIs for field sales teams. Contributed to a geospatial and transactional B2B churn model that cut active outlet churn by **7%**.
 - *Shelf Vision & Catalog NLP:* Fine-tuned an EfficientNet-B3 image classifier (PyTorch, Albumentations, F1 = 0.92) to audit shelf compliance and flag invalid or re-photographed field reports, raising compliant store displays by **20%**. Deployed a fine-tuned BERT model to extract structured attributes from raw catalog titles.
 
 ## Selected Projects & R&D

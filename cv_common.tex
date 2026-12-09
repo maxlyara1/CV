@@ -180,10 +180,16 @@ end
 \fi
 
 \usepackage{xcolor}
-\definecolor{accent}{RGB}{15, 44, 89}       % #0F2C59 primary navy
-\definecolor{leadincolor}{RGB}{27, 54, 93}  % #1B365D slate-navy for bullet lead-ins
+\definecolor{accent}{RGB}{15, 44, 89}       % #0F2C59 primary navy (section headers & subtitle only)
+\definecolor{leadincolor}{RGB}{17, 24, 39}  % #111827 crisp dark charcoal-black for bullet lead-ins & company names
+\definecolor{linkblue}{RGB}{11, 87, 208}    % #0B57D0 crisp unmistakable hyperlink blue
+\definecolor{linkul}{RGB}{122, 168, 232}    % #7AA8E8 subtle web-grade link underline
 \definecolor{muted}{RGB}{82, 94, 110}       % #525E6E secondary dates & captions
 \definecolor{rulecolor}{RGB}{190, 200, 214} % #BEC8D6 hairline section rules
+
+\usepackage{luacolor}
+\usepackage{lua-ul}
+\newunderlinetype\cvlinkul{\color{linkul}\leaders\vrule height -1.55pt depth 2.0pt}
 
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -204,11 +210,13 @@ end
 \usepackage[unicode, pdfusetitle]{hyperref}
 \hypersetup{
   colorlinks=true,
-  urlcolor=accent,
-  linkcolor=accent,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
   pdfauthor={\cvauthor},
   pdftitle={\cvtitle}
 }
+\let\cvorighref\href
+\renewcommand{\href}[2]{\cvorighref{#1}{{\color{linkblue}\cvlinkul #2}}}
 
 % Page style: empty on 1-page CVs, clean subtle footer on 2-page EU CV
 \ifdefined\cvtwopage
@@ -280,8 +288,8 @@ end
 
 \newcommand{\bodyfont}{\fontsize{\cvbodysize}{\cvbodylead}\selectfont}
 
-% Executive bullet lead-in: IBM Plex Sans Medium in deep slate-navy (#1B365D)
-% Distinct from black Regular prose without competing against \textbf{} metrics.
+% Executive bullet lead-in: IBM Plex Sans Medium in crisp dark charcoal (#111827)
+% Distinct from blue underlined links and black Regular prose without bold-blindness.
 \newcommand{\leadin}[1]{{\cvmediumfont\color{leadincolor}#1}}
 
 % Optional muted stack subline (rarely needed when stack is integrated inline)
@@ -324,7 +332,7 @@ end
 % Role & Education headers (vertical clearance ensures pdftotext never merges header with body)
 \newcommand{\roleheader}[3]{%
   {\cvrolesize
-    \cvrightline{\textbf{#1}\sep\textbf{\color{accent}#2}}{\textbf{\color{muted}#3}}%
+    \cvrightline{\textbf{#1}\sep\textbf{\color{leadincolor}#2}}{\textbf{\color{muted}#3}}%
   }\vspace{\cvroleclear}%
 }
 \newcommand{\eduheader}[3]{%
