@@ -16,8 +16,8 @@ en: Lyara_MLE_CV_EN.pdf
 	$(LUALATEX) $<
 
 verify: all
-	$(VERIFY) Lyara_MLE_CV.pdf --pages 1 --nda-audit
-	$(VERIFY) Lyara_MLE_CV_EN.pdf --pages 1 --nda-audit --eu-clean
+	$(VERIFY) Lyara_MLE_CV.pdf --pages 1 --nda-audit --markdown Lyara_MLE_CV_RU.md
+	$(VERIFY) Lyara_MLE_CV_EN.pdf --pages 1 --nda-audit --eu-clean --markdown Lyara_MLE_CV_EN.md
 
 clean:
 	rm -f *.aux *.log *.out *.toc *.synctex.gz

@@ -1,44 +1,26 @@
-# Maksim Lyara - Curriculum Vitae (EN / RU)
+# Maksim Lyara · Machine Learning Engineer
 
-**ML / AI Systems Engineer** - Production AI Agents, Hybrid & Multimodal RAG, Applied ML, Time-Series Optimization, and Local LLM Inference.
+I build production AI agents, retrieval systems and forecasting tools.
 
-**Direct PDFs:** [English CV (1-page PDF)](./Lyara_MLE_CV_EN.pdf) | [Russian CV (1-page PDF)](./Lyara_MLE_CV.pdf)
+**[English CV · PDF](./Lyara_MLE_CV_EN.pdf)** · **[Резюме · PDF](./Lyara_MLE_CV.pdf)** · [LinkedIn](https://www.linkedin.com/in/maksim-lyara-4b6441319/) · [GitHub](https://github.com/maxlyara1)
 
-## Documents / Документы
+Both CVs fit on one page. For plain text, see [English](./Lyara_MLE_CV_EN.md) or [Русский](./Lyara_MLE_CV_RU.md).
 
-| Version / Версия | Lang | Pages | PDF | Markdown | LaTeX | Target Roles / Назначение |
-| --- | --- | --- | --- | --- | --- | --- |
-| **AI / LLM Systems Flagship (EN)** | EN | 1 | [Lyara_MLE_CV_EN.pdf](./Lyara_MLE_CV_EN.pdf) | [Lyara_MLE_CV_EN.md](./Lyara_MLE_CV_EN.md) | [Lyara_MLE_CV_EN.tex](./Lyara_MLE_CV_EN.tex) | Global / EU / US 1-page ATS submissions for ML / AI Systems & LLM roles |
-| **AI / LLM Systems Flagship (RU)** | RU | 1 | [Lyara_MLE_CV.pdf](./Lyara_MLE_CV.pdf) | [Lyara_MLE_CV_RU.md](./Lyara_MLE_CV_RU.md) | [Lyara_MLE_CV.tex](./Lyara_MLE_CV.tex) | РФ BigTech и продуктовые команды: ML / AI Systems, LLM / Agents / RAG |
+## Selected work
 
-Both CVs share a single typographic and ATS-hygiene preamble ([cv_common.tex](./cv_common.tex)) built on `IBM Plex Sans` with literal `U+0020` word spacing, non-detaching right-aligned dates, and zero hyphenation splits.
+- [Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) and its [retrieval benchmark](https://github.com/maxlyara1/multimodal-video-search/blob/main/benchmark_results.md)
+- [Safety stock optimization at Akrikhin](https://globalcio.ru/projectoftheyear/list/62050/)
+- [Agent-based media market model](https://github.com/maxlyara1/motion-picture-abm) and [interactive diagram](https://maxlyara1.github.io/motion-picture-abm/)
 
-## Build & Verification / Сборка и проверка
+## Build and check the PDFs
 
-Requires TeX Live `lualatex` (`LuaHBTeX`), `IBM Plex Sans` OpenType fonts, `poppler` (`pdftotext`, `pdffonts`, `pdftoppm`), and Python 3 (`pypdf`, `pdfminer.six`, `PyMuPDF`, `pdfplumber`, `Pillow`, `numpy`).
+The [English](./Lyara_MLE_CV_EN.tex) and [Russian](./Lyara_MLE_CV.tex) sources share a [LuaLaTeX preamble](./cv_common.tex). Install TeX Live with IBM Plex Sans, Poppler and Python 3.10 or later. Run these commands in a Python virtual environment.
 
-```bash
-# Build both flagship PDFs (2-pass LuaLaTeX via cv_common.tex)
-make all
-
-# Build an individual version
-make en        # Lyara_MLE_CV_EN.pdf
-make ru        # Lyara_MLE_CV.pdf
-
-# Run 6-parser ATS parity, font, hyperlink, and layout checks on both PDFs
+```sh
+python3 -m pip install pypdf pdfminer.six 'PyMuPDF>=1.24' pdfplumber Pillow numpy
 make verify
-
-# Clean LaTeX build artifacts
-make clean
 ```
 
-`make verify` runs [scripts/verify_ats.py](./scripts/verify_ats.py) across 6 PDF extractors (`pdftotext`, `pdftotext -layout`, `pypdf`, `pdfminer`, `PyMuPDF`, `pdfplumber`) verifying `0.0%` word-count spread, zero fused tokens, zero detached dates, zero hyphenation breaks, intact hyperlinks, embedded Unicode fonts, and exact 1-page layouts.
+The check compares each PDF with its Markdown copy, including hyperlink targets and text order. It also checks page count, font embedding, dates, word spacing and selected editorial rules. These tests cover extraction by common PDF tools. Hiring platforms may interpret the same document differently.
 
-## Contacts / Контакты
-
-- **Location:** Remote (Worldwide) / Moscow | Москва (удаленно / гибрид)
-- **LinkedIn:** [linkedin.com/in/maksim-lyara-4b6441319](https://www.linkedin.com/in/maksim-lyara-4b6441319/)
-- **GitHub:** [github.com/maxlyara1](https://github.com/maxlyara1)
-- **Email:** [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com)
-- **Telegram:** [@maxlyara1](https://t.me/maxlyara1)
-- **Phone:** +7 (911) 960-08-66
+For extra local checks, put named regular expressions in the optional, ignored file `.cv-private-rules.json` at the repository root as a JSON object. The report indicates if these rules were loaded.

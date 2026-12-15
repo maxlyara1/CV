@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Reusable 6-parser ATS, PDF fidelity, NDA, and EU-hygiene verifier for compiled CV PDFs.
+Check CV text extraction, structure, links, and editorial rules.
 
-Extractors tested simultaneously:
+Extraction methods:
   1. pdftotext (raw)
   2. pdftotext -layout
   3. pypdf
@@ -13,7 +13,6 @@ Extractors tested simultaneously:
 Usage:
   python3 scripts/verify_ats.py Lyara_MLE_CV.pdf --pages 1 --nda-audit
   python3 scripts/verify_ats.py Lyara_MLE_CV_EN.pdf --pages 1 --nda-audit --eu-clean
-  python3 scripts/verify_ats.py Lyara_MLE_CV_EU_2p.pdf --pages 2 --nda-audit --eu-clean
 """
 
 import argparse
@@ -25,8 +24,9 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
+from pathlib import Path
 
-import fitz  # PyMuPDF
+import pymupdf as fitz
 import numpy as np
 import pdfplumber
 import pypdf
@@ -55,7 +55,7 @@ ALLOWED_CAMEL = {
     "JavaScript", "TypeScript", "GraphQL", "MongoDB", "AutoML", "MLOps",
     "DevOps", "AirFlow", "BigTech", "NumPy", "SciPy", "OpenCV", "BioBERT",
     "RoBERTa", "DeBERTa", "HuggingFace", "LangChain", "LlamaIndex", "TextRank",
-    "WordPress", "PowerBI", "Tableau", "Snowflake", "DataBricks", "Databricks",
+    "WordPress", "PowerPoint", "PowerBI", "Tableau", "Snowflake", "DataBricks", "Databricks",
     "FastText", "KeyBERT", "DocLing", "OpenSource", "MultiModal", "VideoRAG",
     "RAGAs", "DeepEval", "LangFuse", "LangSmith", "QdrantDB", "PgVector",
     "TimeSeries", "FineTuned", "CrossEncoder", "SelfDistillation",
@@ -67,28 +67,8 @@ ALLOWED_CAMEL = {
     "РАНХиГС", "ИТМО", "МФТИ", "ВШЭ", "МГУ", "СберТех", "ЯндексGPT",
 }
 
-# NDA, factual integrity, and typographic hygiene banlist (--nda-audit)
+# Public typography rules. Keep project-specific expressions in a local file.
 NDA_PATTERNS = [
-    ("Natasha", re.compile(r"\bNatasha\b", re.IGNORECASE)),
-    ("Firecrawl", re.compile(r"\bFirecrawl\b", re.IGNORECASE)),
-    ("SSO", re.compile(r"\bSSO\b")),
-    ("role-scoped", re.compile(r"role[-\s]?scoped", re.IGNORECASE)),
-    ("ролевой доступ", re.compile(r"ролев(?:ой|ого|ым|ом|ые|ых)\s+доступ", re.IGNORECASE)),
-    ("S&OP", re.compile(r"S\s*&\s*OP", re.IGNORECASE)),
-    ("пилот", re.compile(r"(?<![а-яА-ЯёЁa-zA-Z])пилот", re.IGNORECASE)),
-    ("pilot", re.compile(r"\bpilot(?:s|ed|ing)?\b", re.IGNORECASE)),
-    ("89 cities", re.compile(r"\b89\s+cities\b", re.IGNORECASE)),
-    ("89 городах", re.compile(r"\b89\s+город", re.IGNORECASE)),
-    ("21 agent", re.compile(r"\b21\s+(?:agent|агент)", re.IGNORECASE)),
-    ("vLLM", re.compile(r"\bvLLM\b", re.IGNORECASE)),
-    ("Kubernetes", re.compile(r"\bKubernetes\b|\bK8s\b", re.IGNORECASE)),
-    ("OpenClaw", re.compile(r"\bOpenClaw\b", re.IGNORECASE)),
-    ("Zapyska", re.compile(r"\bZapyska\b", re.IGNORECASE)),
-    ("MTPLX", re.compile(r"\bMTPLX\b", re.IGNORECASE)),
-    ("oMLX", re.compile(r"\boMLX\b", re.IGNORECASE)),
-    ("4.37", re.compile(r"\b4[.,]37\b")),
-    ("structural breaks", re.compile(r"structural\s+breaks?", re.IGNORECASE)),
-    ("структурных сдвигов", re.compile(r"структурн\w+\s+сдвиг", re.IGNORECASE)),
     ("em-dash (—)", re.compile(r"\u2014")),
     ("en-dash (–)", re.compile(r"\u2013")),
     ("guillemet («)", re.compile(r"\u00ab")),
@@ -285,7 +265,13 @@ def check_nda_and_eu(texts: dict[str, str], nda_audit: bool, eu_clean: bool) -> 
     # Inspect PyMuPDF + pdftotext + pdfminer union so no broken line escapes detection
     corpus = "\n".join([texts["PyMuPDF"], texts["pdftotext"], texts["pdfminer"]])
     hits = {}
+    local_path = Path(__file__).resolve().parents[1] / ".cv-private-rules.json"
     if nda_audit:
+        if local_path.is_file():
+            local = json.loads(local_path.read_text(encoding="utf-8"))
+            for idx, pattern in enumerate(local.values(), 1):
+                if re.search(pattern, corpus):
+                    hits[f"local rule {idx}"] = ["match"]
         for label, rx in NDA_PATTERNS:
             m = rx.findall(corpus)
             if m:
@@ -297,6 +283,7 @@ def check_nda_and_eu(texts: dict[str, str], nda_audit: bool, eu_clean: bool) -> 
                 hits[f"EU:{label}"] = list(dict.fromkeys(m))[:5]
     return {
         "nda_audit_enabled": nda_audit,
+        "local_rules_loaded": nda_audit and local_path.is_file(),
         "eu_clean_enabled": eu_clean,
         "violations": hits,
         "pass": (not hits),
@@ -477,7 +464,36 @@ def check_geometry_and_spaces(pdf_path: str, expect_pages: int) -> dict:
     }
 
 
-def verify_pdf(pdf_path: str, expect_pages: int = 1, nda_audit: bool = False, eu_clean: bool = False) -> dict:
+def check_markdown(path: str, texts: dict[str, str], links: list[dict]) -> dict:
+    """Compare CV copy, reading order and PDF destinations with the plain-text edition."""
+    source = Path(path).read_text(encoding="utf-8")
+    inline = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+    expected = Counter(url for _, url in inline.findall(source))
+    actual = Counter(link["uri"] for link in links)
+    plain = inline.sub(r"\1", source).replace("**", "")
+    plain = re.sub(r"^(?:#{1,3}|-)\s+", "", plain, flags=re.MULTILINE)
+
+    def tokens(text: str) -> list[str]:
+        return [s.casefold() for s in text.split() if s not in {"•", "|"}]
+
+    reference = tokens(plain)
+    mismatch = {}
+    for parser, text in texts.items():
+        parsed = tokens(text)
+        if parsed != reference:
+            i = next((i for i, (a, b) in enumerate(zip(reference, parsed)) if a != b),
+                     min(len(reference), len(parsed)))
+            mismatch[parser] = {"word": i + 1, "expected": reference[i:i+3], "found": parsed[i:i+3]}
+    return {
+        "pass": bool(expected) and expected == actual and not mismatch,
+        "missing_links": list((expected - actual).elements()),
+        "extra_links": list((actual - expected).elements()),
+        "text_differences": mismatch,
+    }
+
+
+def verify_pdf(pdf_path: str, expect_pages: int = 1, nda_audit: bool = False, eu_clean: bool = False,
+               markdown: str | None = None) -> dict:
     texts = extract_all_6(pdf_path)
     report = {
         "pdf": os.path.abspath(pdf_path),
@@ -500,6 +516,9 @@ def verify_pdf(pdf_path: str, expect_pages: int = 1, nda_audit: bool = False, eu
         ("geometry", report["geometry"]["pass"]),
     ]
 
+    if markdown:
+        report["markdown"] = check_markdown(markdown, texts, report["links"]["links"])
+        checks.append(("markdown", report["markdown"]["pass"]))
     if nda_audit or eu_clean:
         report["nda_eu"] = check_nda_and_eu(texts, nda_audit=nda_audit, eu_clean=eu_clean)
         checks.append(("nda_eu", report["nda_eu"]["pass"]))
@@ -533,10 +552,12 @@ def print_human_report(rep: dict) -> None:
         print(f"  [!] Hyphen details: {hy['hyphen_breaks']}")
     dt = rep["dates"]
     print(f"  Dates: counts={dt['date_counts']} issues={dt['issues']}")
+    if "markdown" in rep and not rep["markdown"]["pass"]:
+        print(f"  Markdown mismatch: {rep['markdown']}")
     if "nda_eu" in rep:
         ne = rep["nda_eu"]
         print(
-            f"  NDA/EU Audit (nda={ne['nda_audit_enabled']}, eu={ne['eu_clean_enabled']}): "
+            f"  Editorial checks (local rules={ne['local_rules_loaded']}, locale={ne['eu_clean_enabled']}): "
             f"violations={ne['violations']}"
         )
     fn = rep["fonts"]
@@ -557,18 +578,21 @@ def print_human_report(rep: dict) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Verify PDF ATS fidelity, NDA, and EU hygiene across 6 parsers.")
+    ap = argparse.ArgumentParser(description="Check the structure and content of compiled PDF CVs.")
     ap.add_argument("pdfs", nargs="+", help="Path(s) to compiled PDF file(s)")
     ap.add_argument("--pages", type=int, default=1, help="Expected page count (default: 1)")
     ap.add_argument("--nda-audit", action="store_true", help="Fail on NDA-forbidden terms and forbidden punctuation")
     ap.add_argument("--eu-clean", action="store_true", help="Fail on RF-localized terms (152-FZ, YandexGPT, DataLens, MOEX, LQDT, IEMIT)")
+    ap.add_argument("--markdown", help="Compare one PDF to its Markdown version")
     ap.add_argument("--json", action="store_true", help="Print full JSON report")
     args = ap.parse_args()
 
+    if args.markdown and len(args.pdfs) != 1:
+        ap.error("--markdown requires exactly one PDF")
     all_ok = True
     reports = []
     for p in args.pdfs:
-        rep = verify_pdf(p, expect_pages=args.pages, nda_audit=args.nda_audit, eu_clean=args.eu_clean)
+        rep = verify_pdf(p, expect_pages=args.pages, nda_audit=args.nda_audit, eu_clean=args.eu_clean, markdown=args.markdown)
         reports.append(rep)
         if not rep["all_pass"]:
             all_ok = False

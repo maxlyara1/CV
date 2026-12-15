@@ -1,5 +1,5 @@
 % ==============================================================================
-% cv_common.tex — Shared SSOT LuaLaTeX Preamble for 100% ATS-Clean Executive CVs
+% cv_common.tex — Shared LuaLaTeX preamble for English and Russian CVs
 %
 % Engine: LuaHBTeX (lualatex -interaction=nonstopmode -halt-on-error)
 % Font:   IBM Plex Sans (TeX Live OpenType CFF, UPM=1000, full Cyrillic + Latin)
@@ -143,7 +143,6 @@ end
 % ------------------------------------------------------------------------------
 \usepackage{fontspec}
 \setmainfont{IBMPlexSans}[
-  Path = /usr/local/texlive/2022/texmf-dist/fonts/opentype/ibm/plex/,
   Extension = .otf,
   UprightFont = *-Regular,
   BoldFont = *-Bold,
@@ -152,7 +151,6 @@ end
   Ligatures = ResetAll
 ]
 \setsansfont{IBMPlexSans}[
-  Path = /usr/local/texlive/2022/texmf-dist/fonts/opentype/ibm/plex/,
   Extension = .otf,
   UprightFont = *-Regular,
   BoldFont = *-Bold,
@@ -161,7 +159,6 @@ end
   Ligatures = ResetAll
 ]
 \newfontfamily\cvmediumfont{IBMPlexSans}[
-  Path = /usr/local/texlive/2022/texmf-dist/fonts/opentype/ibm/plex/,
   Extension = .otf,
   UprightFont = *-Medium,
   BoldFont = *-Bold,

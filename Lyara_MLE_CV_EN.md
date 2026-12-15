@@ -1,38 +1,41 @@
 # Maksim Lyara
 
-ML / AI Systems Engineer | 3 Years in Production ML: Enterprise AI Agents, Hybrid & Multimodal RAG & Applied ML
+Machine Learning Engineer | LLM Agents, RAG & Forecasting | 3 years in ML and analytics
 
-Remote (Worldwide) / Moscow | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com) | +7 (911) 960-08-66 | [LinkedIn](https://www.linkedin.com/in/maksim-lyara-4b6441319/) | [github.com/maxlyara1](https://github.com/maxlyara1)
+Moscow, remote or hybrid | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com) | [+7 (911) 960-08-66](tel:+79119600866) | [LinkedIn](https://www.linkedin.com/in/maksim-lyara-4b6441319/) | [github.com/maxlyara1](https://github.com/maxlyara1)
 
-## Work Experience
+## Experience
 
-### ML / AI Systems Engineer | JSC Akrikhin (Top-15 Pharma Manufacturer) | Mar 2025 - Present
+### Machine Learning & AI Systems Engineer | Akrikhin | Mar 2025 - Present
 
-- *Enterprise AI Agents:* Shipped **13 domain AI agents** (including the manufacturing and price-intelligence suites below) on FastAPI, LangGraph, and MCP. Flagship systems: a commercial PPTX/PDF/HTML deck generator and editor on live ClickHouse sales marts with deterministic layout and VLM slide self-audit, plus an in-CRM field assistant over 366 drug instructions, visit analytics, and automated reports.
-- *Manufacturing & Quality AI Suite (4 Agents):* Built hybrid RAG (Qdrant, BM25, Cross-Encoder, zero-downtime Blue-Green indexing) over ~2,600 SOP versions (225k chunks) and 625 internal policies with auto scan-detection and OCR (Docling, EasyOCR), plus AST-validated Text-to-SQL (sqlglot) over 6 quality-incident marts: **98.5%** (64/65) on the QA regression suite.
-- *AI Platform Observability, QA & Security:* Built streaming platform telemetry (Debezium, Kafka CDC, ClickHouse) to track usage, token spend, and failure modes, implemented streaming PII redaction (DLP), and automated E2E agent regression checks in Airflow with **LLM-as-a-Judge**.
-- *Safety Stock Optimization:* Automated monthly safety-stock target optimization across 195 SKUs in Airflow (hindsight MIP labeling via python-mip/CBC, Temperature-calibrated CatBoost on 118 point-in-time features, expected-cost Policy Layer, SHAP), cutting planned stock norms by **13%** across 10 cycles and defending the methodology to the CFO for 2027 planning. On a 12-month rolling backtest (2,081 decisions): **-24% stockout incidents** (5.9% vs. 7.7%) at **-15% inventory value** ([Global CIO Project of the Year 2026](https://globalcio.ru/projectoftheyear/list/62050/)).
-- *Retail Price Intelligence:* Built daily price tracking from scratch across 75 cities covering 58 pharmacy chains via direct APIs and aggregators (self-healing HTML parsing with LLM fallback on layout drift at **3x** lower token cost than pure LLM scraping, 200+ normalized dosages, **~98%** SKU time-series completeness), 20-source digests, and ClickHouse marts for AI agents.
+- **Enterprise AI.** Shipped **13 AI agents** for sales, manufacturing and analytics. One turns sales data into PowerPoint presentations, edits slides to match company templates and checks layouts with a vision-language model. A CRM assistant helps field teams analyze visits and search 366 drug information leaflets.
+- **Quality management.** Built hybrid search with Qdrant and BM25 across 2,600 versions of operating procedures. Each answer cites the current version. For quality incidents, combined retrieval over investigation reports with Text-to-SQL. The system answered **64 of 65** questions correctly on the incident test set.
+- **Safety stock.** Automated monthly safety stock planning for about 190 SKUs using CatBoost trained on optimization model outputs. In a 12-month backtest across 2,081 decisions, the model yielded **15% lower inventory value** and **24% fewer projected stockouts** than expert targets. [Global CIO case study](https://globalcio.ru/projectoftheyear/list/62050/)
+- **Evaluation and reliability.** Benchmarked five LLMs on an in-house test set of standard operating procedures. Automated agent availability checks and LLM-as-a-Judge evaluations in Airflow. Streamed events through Kafka to ClickHouse to track failures and token use. Added personal data redaction to the company chat.
+- **Price intelligence.** Built daily price tracking across **75 cities**. Matched products by dosage and pack size to prevent false price spikes when packaging changed. Delivered daily reports across 20 sources.
 
-### ML Engineer | Mars L.L.C. | Nov 2023 - Dec 2024
+### Data Analyst, Sales Forecasting | Mars | Nov 2023 - Dec 2024
 
-- *KPI Forecasting & B2B Retention:* Built a forecasting and monthly target-setting web service (CatBoost, Streamlit) from scratch across 6 commercial KPIs for field sales teams. Contributed to a geospatial and transactional B2B churn model that cut active outlet churn by **7%**.
-- *Shelf Vision & Catalog NLP:* Fine-tuned an EfficientNet-B3 image classifier (PyTorch, Albumentations, F1 = 0.92) to audit shelf compliance and flag invalid or re-photographed field reports, raising compliant store displays by **20%**. Deployed a fine-tuned BERT model to extract structured attributes from raw catalog titles.
+- Replaced manual Excel reports in two months with a CatBoost and Streamlit tool that forecasts **six commercial KPIs** and sets monthly targets for field sales teams.
 
-## Selected Projects & R&D
+## Selected projects
 
-- *[Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) (Open-Source):* Semantic video and scene search engine (FastAPI, Qdrant, Qwen3-Embedding) across speech (Whisper Turbo), screen text (EasyOCR), and frame captions (BLIP): cross-modal late score fusion (Max-per-Modality) raised video-level **Hit@1 from 66% to 90%** vs. ASR baseline (Hit@3 = 96%).
-- *Custom LLM Assembly & MLX Inference (Qwen4-35B-A3B, Apple Silicon R&D):* Built a mixed-precision 6/8-bit + BF16 multimodal MoE model from 4 open-weights checkpoints (BF16 layer transplant, fp32 LoRA, and speculative decoding MTP head) in a single quantization pass with a byte-identical Vision encoder and 100% greedy parity. Benchmarked 10+ builds and patched the MLX runtime (GPU logit mask, tool-parser fixes): sped up decode by **15-31%** (35k context, up to **145 tok/s**) and eliminated CJK token leaks and dropped tool calls.
+- **Multimodal Video-RAG.** Built timestamped search across speech, on-screen text and visual captions. On 50 queries over 31 videos, video-level Hit@1 reached **76%** with all three channels, up from **66%** with speech alone. With preset channels per query, Hit@1 was **90%**. [Code](https://github.com/maxlyara1/multimodal-video-search) | [Benchmark](https://github.com/maxlyara1/multimodal-video-search/blob/main/benchmark_results.md)
+- **Qwen4-35B-A3B on Apple Silicon.** Merged weights from four checkpoints into a multimodal mixture-of-experts model and applied LoRA before quantization. Compared two multi-token prediction heads for speculative decoding in MLX. Replacing the default head raised mean decode speed **from 111.6 to 128.4 tokens/s** across 21 turns.
 
 ## Education
 
-- **ITMO University** | M.Sc. in Artificial Intelligence & Behavioral Economics | 2026 - 2028  
-  Full-Tuition Merit Track Winner. Research: "Agent-Based Modeling of Media Production Structure Tracking Consumer Public Opinion Dynamics under Regulatory Interventions" ([repo](https://github.com/maxlyara1/motion-picture-abm), [interactive schema](https://maxlyara1.github.io/motion-picture-abm/)).
-- **RANEPA** | B.Sc. in Digital Economics | 2022 - 2026  
-  3rd Place Winner, RedLab Industrial Hackathon on Time-Series Anomaly Detection ([certificate](https://drive.google.com/file/d/1aoDwQMpTtRCQLA630KmNaOZqvKnuw1dM/view?usp=sharing)).
+### ITMO University | Master's program in Artificial Intelligence & Behavioral Economics | 2026 - 2028
 
-## Technical Skills
+Winner of the ITMO portfolio competition. Research project - "Agent-Based Modeling of Media Production and Changes in Consumer Opinion under Regulatory Intervention". [Code](https://github.com/maxlyara1/motion-picture-abm) | [Interactive diagram](https://maxlyara1.github.io/motion-picture-abm/)
 
-- **LLM & AI Agents:** LLM, VLM, RAG, AI Agents, LangGraph, Model Context Protocol (MCP), Vector Search, Qdrant, BM25, Reranking (Cross-Encoder), Text-to-SQL (sqlglot), LLM-as-a-Judge, Speculative Decoding, Quantization, PII Redaction (DLP), Docling, EasyOCR, Whisper, MLX
-- **Machine Learning & Optimization:** Python, PyTorch, CatBoost, scikit-learn, pandas, NumPy, Time Series Forecasting, Mathematical Optimization (python-mip / CBC), Probability Calibration, SHAP, NLP (BERT), Computer Vision (EfficientNet)
-- **Data, MLOps & Languages:** SQL, FastAPI, MLOps, ETL, Airflow 3, ClickHouse, PostgreSQL, Debezium, Kafka (CDC), Docker, Linux, Git | English (Professional Working Proficiency), Russian (Native)
+### RANEPA, Moscow | Bachelor's degree in Digital Economics | 2022 - 2026
+
+Third place in the RedLab industrial hackathon for detecting anomalies in time-series data. [Certificate](https://drive.google.com/file/d/1aoDwQMpTtRCQLA630KmNaOZqvKnuw1dM/view?usp=sharing)
+
+## Skills
+
+- **LLMs & search.** LangGraph, MCP, RAG, Qdrant, BM25, reranking, Text-to-SQL, MLX
+- **ML & optimization.** Python, PyTorch, CatBoost, scikit-learn, pandas, time series, python-mip
+- **Data & infrastructure.** SQL, PostgreSQL, ClickHouse, Airflow, Kafka, FastAPI, Docker, Linux
+- **Languages.** English (B2), Russian (native)
