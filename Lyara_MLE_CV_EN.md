@@ -16,7 +16,7 @@ Moscow, remote or hybrid | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com) |
 
 ### Data Analyst, Sales Forecasting | Mars | Nov 2023 - Dec 2024
 
-- Replaced manual Excel reports in two months with a CatBoost and Streamlit tool that forecasts **six commercial KPIs** and sets monthly targets for field sales teams.
+- Built a forecasting and target-setting tool for field sales teams in two months. The tool uses CatBoost and Streamlit to forecast **six commercial KPIs** and calculate monthly targets.
 
 ## Selected projects
 
