@@ -1,20 +1,20 @@
 \def\cvlangru{1}
 \def\cvauthor{Ляра Максим Витальевич}
 \def\cvtitle{Ляра Максим Витальевич - Machine Learning Engineer}
-\def\cvbodysize{10.35pt}
-\def\cvbodylead{13.0pt}
+\def\cvbodysize{10.1pt}
+\def\cvbodylead{12.45pt}
 \input{cv_common.tex}
 
-\def\cvroleclear{3.4pt}
-\def\cveduclear{3.4pt}
-\titlespacing*{\section}{0pt}{8.2pt}{4.2pt}
-\setlist[itemize]{itemsep=4pt,topsep=0.5pt,parsep=0pt,partopsep=0pt}
+\def\cvroleclear{3.1pt}
+\def\cveduclear{3.1pt}
+\titlespacing*{\section}{0pt}{7.2pt}{3.6pt}
+\setlist[itemize]{itemsep=3.4pt,topsep=0.45pt,parsep=0pt,partopsep=0pt}
 
 \begin{document}
 \bodyfont
 
 \cvheader{Ляра Максим Витальевич}%
-  {Machine Learning Engineer\sep AI-агенты, RAG и прогнозирование\sep 3 года в ML и аналитике}%
+  {Machine Learning Engineer\sep AI-агенты, RAG и прогнозирование\sep 3 года в ML}%
   {Москва, удаленно или гибрид\sep \href{mailto:maks.lyara@gmail.com}{maks.lyara@gmail.com}\sep \href{tel:+79119600866}{+7~(911)~960-08-66}\\\href{https://t.me/maxlyara1}{Telegram~@maxlyara1}\sep \href{https://www.linkedin.com/in/maksim-lyara-4b6441319/}{LinkedIn}\sep \href{https://github.com/maxlyara1}{github.com/maxlyara1}}
 
 \section{Опыт работы}
@@ -22,20 +22,20 @@
 \begin{itemize}
   \item \leadin{Корпоративные AI-агенты.} Запустил \textbf{13 агентов} для продаж, производства и аналитики. Один из них готовит презентации по данным продаж, редактирует PPTX по корпоративному шаблону и проверяет верстку слайдов с помощью VLM. Помощник в CRM анализирует визиты и отвечает на вопросы по 366 инструкциям к препаратам.
   \item \leadin{Поиск и аналитика для службы качества.} Разработал гибридный поиск по 2 600 версиям регламентов (Qdrant, BM25). Сотрудник получает ответ со ссылкой на действующую редакцию. Для разбора производственных отклонений объединил RAG по материалам расследований и Text-to-SQL. На вопросах по отклонениям система дала \textbf{64 верных ответа из 65}.
-  \item \leadin{Страховые запасы.} Автоматизировал ежемесячный расчет нормативов примерно для 190 SKU. Обучил CatBoost на решениях оптимизационной модели (MIP). Годовой ретротест охватил 2 081 решение. По сравнению с экспертными нормативами стоимость запасов была \textbf{на 15\% ниже}, а случаев дефицита было \textbf{на 24\% меньше}. \href{https://globalcio.ru/projectoftheyear/list/62050/}{Кейс~Global~CIO}
+  \item \leadin{Страховые запасы.} Автоматизировал ежемесячный расчет нормативов примерно для 190 SKU. Обучил CatBoost на решениях оптимизационной модели (MIP). Годовой ретротест охватил 2 081 решение. По сравнению с экспертными нормативами стоимость запасов была \textbf{на 15\% ниже}, а случаев дефектуры было \textbf{на 24\% меньше}. \href{https://globalcio.ru/projectoftheyear/list/62050/}{Кейс~Global~CIO}
   \item \leadin{Оценка LLM и надежность.} Сравнил пять LLM на собственном бенчмарке по регламентам (SOP). В Airflow автоматизировал проверку доступности агентов и оценку ответов через LLM-as-a-Judge. Собрал аналитику ошибок и расхода токенов на Kafka и ClickHouse. В корпоративном чате внедрил маскирование персональных данных.
   \item \leadin{Мониторинг цен.} Настроил ежедневный сбор цен в \textbf{75 городах} и сводки по 20 площадкам. Учел дозировку и размер упаковки, чтобы смена фасовки не искажала динамику цен.
 \end{itemize}
 \vspace{5pt}
-\roleheader{Аналитик данных, прогнозирование продаж}{Mars}{Ноябрь 2023 - декабрь 2024}
+\roleheader{Data Scientist}{Mars}{Ноябрь 2023 - декабрь 2024}
 \begin{itemize}
-  \item За два месяца разработал для полевых команд сервис на CatBoost и Streamlit. Он прогнозирует \textbf{6 коммерческих показателей} и рассчитывает ежемесячные планы.
+  \item Разработал с нуля веб-сервис на Python и Streamlit для расчета ежемесячных планов полевых команд по 6 коммерческим KPI. Построил линейные модели оценки трудозатрат на рост KPI и влияния изменений KPI на продажи.
 \end{itemize}
 
 \section{Личные проекты}
 \begin{itemize}
   \item \leadin{Multimodal Video-RAG.} Разработал поиск сцен по речи, тексту в кадре и изображению. На 50 запросах к 31 видео поиск только по речи ставил нужное видео на первое место в \textbf{66\%} случаев, с учетом изображения и текста в кадре - в \textbf{76\%}. При заданном для каждого запроса наборе каналов Hit@1 достиг \textbf{90\%}. \href{https://github.com/maxlyara1/multimodal-video-search}{Код} \textbar{} \href{https://github.com/maxlyara1/multimodal-video-search/blob/main/benchmark_results.md}{Тесты}
-  \item \leadin{Qwen4-35B-A3B на Apple Silicon.} Собрал мультимодальную MoE-модель из четырех чекпоинтов. Объединил LoRA с исходными весами до квантования. Сравнил две MTP-головы для ускорения генерации в MLX. На 21 запросе замена штатной головы подняла среднюю скорость \textbf{со 111,6 до 128,4 токена/с}.
+  \item \leadin{Локальный LLM-инференс и спекулятивное декодирование (MLX, Apple Silicon).} Самостоятельно дообучил 60M MTP-голову (оффлайн Top-64 KL дистилляция поверх замороженной 512-экспертной MoE Qwen3.8-Flash-Next) под русскоязычные агентные сессии: на \textasciitilde{}60k контексте (290 прогонов) точность первого драфт-токена выросла с 61\% до \textbf{73,6\%}, сквозная скорость - на \textbf{21\%}, а GPU-маска логитов полностью убрала CJK-утечки. Вынес 51B эмбеддингов на SSD (\textbf{-31 ГБ ОЗУ}) с L1-кэшем и довел переиспользование гибридного KV/GDN prefix-cache до \textbf{97-99\%}. Отдельно в один проход квантования собрал Qwen4-35B-A3B из 4 чекпоинтов (снижение ложных отказов, стилевая LoRA против ИИ-шаблонов, базовый Vision и on-policy MTP-голова): ускорил декод со \textbf{111,6 до 128,4 токена/с} при 100\% совпадении greedy-выхода.
 \end{itemize}
 
 \section{Образование}
@@ -46,8 +46,8 @@
 3-е место на индустриальном хакатоне RedLab по детекции аномалий во временных рядах. \href{https://drive.google.com/file/d/1aoDwQMpTtRCQLA630KmNaOZqvKnuw1dM/view?usp=sharing}{Сертификат}\par
 
 \section{Навыки}
-{\fontsize{9.9pt}{12.3pt}\selectfont
-\setlist[itemize]{itemsep=2.8pt}
+{\fontsize{9.7pt}{11.95pt}\selectfont
+\setlist[itemize]{itemsep=2.5pt}
 \begin{itemize}
   \item \leadin{LLM и поиск.} LangGraph, MCP, RAG, Qdrant, BM25, реранкинг, Text-to-SQL, MLX
   \item \leadin{ML и оптимизация.} Python, PyTorch, CatBoost, scikit-learn, pandas, временные ряды, python-mip
