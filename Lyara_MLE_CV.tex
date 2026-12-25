@@ -1,14 +1,14 @@
 \def\cvlangru{1}
 \def\cvauthor{Ляра Максим Витальевич}
 \def\cvtitle{Ляра Максим Витальевич - Machine Learning Engineer}
-\def\cvbodysize{10.1pt}
-\def\cvbodylead{12.45pt}
+\def\cvbodysize{10.3pt}
+\def\cvbodylead{12.8pt}
 \input{cv_common.tex}
 
-\def\cvroleclear{3.1pt}
-\def\cveduclear{3.1pt}
-\titlespacing*{\section}{0pt}{7.2pt}{3.6pt}
-\setlist[itemize]{itemsep=3.4pt,topsep=0.45pt,parsep=0pt,partopsep=0pt}
+\def\cvroleclear{3.3pt}
+\def\cveduclear{3.3pt}
+\titlespacing*{\section}{0pt}{7.6pt}{3.8pt}
+\setlist[itemize]{itemsep=3.6pt,topsep=0.5pt,parsep=0pt,partopsep=0pt}
 
 \begin{document}
 \bodyfont
@@ -35,7 +35,7 @@
 \section{Личные проекты}
 \begin{itemize}
   \item \leadin{Multimodal Video-RAG.} Разработал поиск сцен по речи, тексту в кадре и изображению. На 50 запросах к 31 видео поиск только по речи ставил нужное видео на первое место в \textbf{66\%} случаев, с учетом изображения и текста в кадре - в \textbf{76\%}. При заданном для каждого запроса наборе каналов Hit@1 достиг \textbf{90\%}. \href{https://github.com/maxlyara1/multimodal-video-search}{Код} \textbar{} \href{https://github.com/maxlyara1/multimodal-video-search/blob/main/benchmark_results.md}{Тесты}
-  \item \leadin{Локальный LLM-инференс и спекулятивное декодирование (MLX, Apple Silicon).} Самостоятельно дообучил 60M MTP-голову (оффлайн Top-64 KL дистилляция поверх замороженной 512-экспертной MoE Qwen3.8-Flash-Next) под русскоязычные агентные сессии: на \textasciitilde{}60k контексте (290 прогонов) точность первого драфт-токена выросла с 61\% до \textbf{73,6\%}, сквозная скорость - на \textbf{21\%}, а GPU-маска логитов полностью убрала CJK-утечки. Вынес 51B эмбеддингов на SSD (\textbf{-31 ГБ ОЗУ}) с L1-кэшем и довел переиспользование гибридного KV/GDN prefix-cache до \textbf{97-99\%}. Отдельно в один проход квантования собрал Qwen4-35B-A3B из 4 чекпоинтов (снижение ложных отказов, стилевая LoRA против ИИ-шаблонов, базовый Vision и on-policy MTP-голова): ускорил декод со \textbf{111,6 до 128,4 токена/с} при 100\% совпадении greedy-выхода.
+  \item \leadin{Локальный LLM-инференс и спекулятивное декодирование (MLX, Apple Silicon).} Самостоятельно дообучил 60M MTP-голову (Top-64 KL дистилляция на замороженной MoE Qwen3.8-Flash-Next) под русскоязычные агентные сессии: на \textasciitilde{}60k контексте (290 прогонов) точность драфта выросла с 61\% до \textbf{73,6\%}, скорость - на \textbf{21\%}, GPU-маска убрала CJK-утечки, а prefix-cache доведен до \textbf{97-99\%}. Отдельно в один проход квантования собрал Qwen4-35B-A3B из 4 чекпоинтов (снижение ложных отказов, LoRA против ИИ-шаблонов, базовый Vision и on-policy MTP-голова): декод вырос со \textbf{111,6 до 128,4 токена/с}.
 \end{itemize}
 
 \section{Образование}
@@ -46,8 +46,8 @@
 3-е место на индустриальном хакатоне RedLab по детекции аномалий во временных рядах. \href{https://drive.google.com/file/d/1aoDwQMpTtRCQLA630KmNaOZqvKnuw1dM/view?usp=sharing}{Сертификат}\par
 
 \section{Навыки}
-{\fontsize{9.7pt}{11.95pt}\selectfont
-\setlist[itemize]{itemsep=2.5pt}
+{\fontsize{9.85pt}{12.2pt}\selectfont
+\setlist[itemize]{itemsep=2.7pt}
 \begin{itemize}
   \item \leadin{LLM и поиск.} LangGraph, MCP, RAG, Qdrant, BM25, реранкинг, Text-to-SQL, MLX
   \item \leadin{ML и оптимизация.} Python, PyTorch, CatBoost, scikit-learn, pandas, временные ряды, python-mip
