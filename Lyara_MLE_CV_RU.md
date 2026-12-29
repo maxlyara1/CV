@@ -1,6 +1,6 @@
 # Ляра Максим Витальевич
 
-Machine Learning Engineer | AI-агенты, RAG и прогнозирование | 3 года в ML
+Machine Learning Engineer | LLM-агенты, RAG и прикладной ML
 
 Москва, удаленно или гибрид | [maks.lyara@gmail.com](mailto:maks.lyara@gmail.com) | [+7 (911) 960-08-66](tel:+79119600866) | [Telegram @maxlyara1](https://t.me/maxlyara1) | [LinkedIn](https://www.linkedin.com/in/maksim-lyara-4b6441319/) | [github.com/maxlyara1](https://github.com/maxlyara1)
 
@@ -21,21 +21,21 @@ Machine Learning Engineer | AI-агенты, RAG и прогнозировани
 ## Личные проекты
 
 - **Multimodal Video-RAG.** Разработал поиск сцен по речи, тексту в кадре и изображению. На 50 запросах к 31 видео поиск только по речи ставил нужное видео на первое место в **66%** случаев, с учетом изображения и текста в кадре - в **76%**. При заданном для каждого запроса наборе каналов Hit@1 достиг **90%**. [Код](https://github.com/maxlyara1/multimodal-video-search) | [Тесты](https://github.com/maxlyara1/multimodal-video-search/blob/main/benchmark_results.md)
-- **Локальный LLM-инференс и спекулятивное декодирование (MLX, Apple Silicon).** Дообучил 60M MTP-голову (Top-64 KL дистилляция на замороженной MoE Qwen3.8-Flash-Next) под русскоязычные агентные сессии: на ~60k контексте (290 прогонов) точность драфта выросла с 61% до **73,6%**, скорость - на **21%**, переиспользование prefix-cache достигло **97-99%**. Собрал Qwen4-35B-A3B из 4 чекпоинтов, включая on-policy MTP-голову, в один проход квантования: декод вырос со **111,6 до 128,4 токена/с**. Исправил позицию draft KV-cache для Mistral 5 Nano в open-source проекте MTP-инференса, патч вошел в стабильный релиз v3.2.1. [Релиз](https://github.com/youssofal/MTPLX/releases/tag/v3.2.1) | [Коммит](https://github.com/youssofal/MTPLX/commit/c427279f2a48cf291dc2bd1d199e4963f312218e)
+- **Локальный LLM-инференс и спекулятивное декодирование (MLX, Apple Silicon).** Дообучил MTP-голову на 60M параметров для Qwen3.8-Flash-Next методом KL-дистилляции. В 290 прогонах на русскоязычных агентных сессиях с контекстом ~60k draft acceptance вырос с 61% до **73,6%**, скорость - на **21%**. Собрал Qwen4-35B-A3B из 4 чекпоинтов с on-policy MTP-головой: декод вырос со **111,6 до 128,4 токена/с**. Исправил позицию draft KV-cache для Mistral 5 Nano в open-source проекте MTP-инференса, патч вошел в стабильный релиз v3.2.1. [Релиз](https://github.com/youssofal/MTPLX/releases/tag/v3.2.1) | [Коммит](https://github.com/youssofal/MTPLX/commit/c427279f2a48cf291dc2bd1d199e4963f312218e)
 
 ## Образование
 
 ### Университет ИТМО | Магистратура "Искусственный интеллект и поведенческая экономика" | 2026 - 2028
 
-Победитель конкурса портфолио. Тема НИР - "Агентное моделирование структуры производства медиапродукта с отслеживанием динамики общественного мнения потребителей в условиях регуляторных воздействий". [Репозиторий](https://github.com/maxlyara1/motion-picture-abm) | [Интерактивная схема](https://maxlyara1.github.io/motion-picture-abm/)
+Исследование: агентное моделирование медиарынка и общественного мнения в условиях регулирования. [Репозиторий](https://github.com/maxlyara1/motion-picture-abm) | [Интерактивная схема](https://maxlyara1.github.io/motion-picture-abm/)
 
 ### РАНХиГС | Бакалавриат "Цифровая экономика" | 2022 - 2026
 
-3-е место на индустриальном хакатоне RedLab по детекции аномалий во временных рядах. [Сертификат](https://drive.google.com/file/d/1aoDwQMpTtRCQLA630KmNaOZqvKnuw1dM/view?usp=sharing)
+3-е место на индустриальном хакатоне RedLab по детекции аномалий во временных рядах.
 
 ## Навыки
 
-- **LLM и поиск.** LangGraph, MCP, RAG, Qdrant, BM25, реранкинг, Text-to-SQL, MLX, LoRA
-- **ML и оптимизация.** Python, PyTorch, CatBoost, scikit-learn, pandas, временные ряды, python-mip
-- **Данные и инфраструктура.** SQL, PostgreSQL, ClickHouse, Airflow, Kafka, FastAPI, Docker, Linux
+- **LLM и поиск.** LangGraph, MCP, RAG, Qdrant, реранкинг, Text-to-SQL, MLX, LoRA
+- **ML и оптимизация.** Python, PyTorch, CatBoost, scikit-learn, pandas, MIP
+- **Данные и инфраструктура.** SQL, PostgreSQL, ClickHouse, Airflow, Kafka, FastAPI, Docker
 - **Языки.** Русский (родной), английский (B2)

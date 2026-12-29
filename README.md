@@ -1,10 +1,10 @@
 # Maksim Lyara · Machine Learning Engineer
 
-I build production AI agents, retrieval systems and forecasting tools.
+I build production LLM agents, retrieval systems and applied ML models.
 
 **[English CV · PDF](./Lyara_MLE_CV_EN.pdf)** · **[Резюме · PDF](./Lyara_MLE_CV.pdf)** · [LinkedIn](https://www.linkedin.com/in/maksim-lyara-4b6441319/) · [GitHub](https://github.com/maxlyara1)
 
-Both CVs fit on one page. For plain text, see [English](./Lyara_MLE_CV_EN.md) or [Русский](./Lyara_MLE_CV_RU.md).
+For plain text, see [English](./Lyara_MLE_CV_EN.md) or [Русский](./Lyara_MLE_CV_RU.md).
 
 ## Selected work
 
