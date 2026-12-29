@@ -10,6 +10,7 @@ Both CVs fit on one page. For plain text, see [English](./Lyara_MLE_CV_EN.md) or
 
 - [Multimodal Video-RAG](https://github.com/maxlyara1/multimodal-video-search) and its [retrieval benchmark](https://github.com/maxlyara1/multimodal-video-search/blob/main/benchmark_results.md)
 - [Safety stock optimization at Akrikhin](https://globalcio.ru/projectoftheyear/list/62050/)
+- [Draft KV-cache position fix](https://github.com/youssofal/MTPLX/commit/c427279f2a48cf291dc2bd1d199e4963f312218e) for Mistral 5 Nano in an open-source MTP inference project, shipped in [stable release v3.2.1](https://github.com/youssofal/MTPLX/releases/tag/v3.2.1)
 - [Agent-based media market model](https://github.com/maxlyara1/motion-picture-abm) and [interactive diagram](https://maxlyara1.github.io/motion-picture-abm/)
 
 ## Build and check the PDFs
